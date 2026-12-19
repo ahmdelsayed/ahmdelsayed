@@ -265,10 +265,10 @@ def build(theme_name, at=None):
     total = sum(d["count"] for d in cells.values())
     hud_parts = []
     step = max(1, total // SHOTS)
-    for k, t0, c, r in shots:
+    for idx, (k, t0, c, r) in enumerate(shots):
         val = min(total, step * (k + 1))
         start = 0.0 if k == 0 else t0 + 0.24
-        end = CYCLE if k == len(shots) - 1 else t0 + 0.24 + 0.001
+        end = CYCLE if idx == len(shots) - 1 else shots[idx + 1][1] + 0.24
         hud_parts.append(El("text", dict(x="22", y=f"{h-13:.0f}", fill=t["hud"], opacity=0,
                                          **{"font-family": "'Courier New', monospace",
                                             "font-size": 11, "letter-spacing": "1.6"}),
