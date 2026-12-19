@@ -18,9 +18,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg?v=28" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg?v=28" />
-  <img width="100%" alt="Profile stats: stars, contributions, pull requests, issues, streaks and a computed grade" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg?v=28" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
+  <img width="100%" alt="Profile stats: stars, contributions, pull requests, issues, streaks and a computed grade" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
 </picture>
 </p>
 
@@ -92,15 +92,15 @@ graphics:   [OpenGL]
 ### Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-dark.svg?v=28" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg?v=28" />
-  <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg?v=28" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
+  <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg?v=28" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=28" />
-  <img width="800" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=28" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
+  <img width="800" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
 </picture>
 
 <p align="center">
