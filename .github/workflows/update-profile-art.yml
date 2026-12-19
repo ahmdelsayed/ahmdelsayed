@@ -29,6 +29,8 @@ jobs:
         run: |
           python3 scripts/fetch_contributions.py
           python3 scripts/render_name.py
+          python3 scripts/render_banner.py
+          python3 scripts/render_footer.py
           python3 scripts/render_facts.py
           python3 scripts/render_activity.py
           python3 scripts/render_stats.py
