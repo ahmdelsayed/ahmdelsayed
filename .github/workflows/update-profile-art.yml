@@ -1,9 +1,9 @@
 name: Update profile art
 
-# Redraws the name plate, the charts and the game from the live contribution
-# calendar, then commits the new SVGs to main, which is where the README loads
-# them from. Nothing is installed from PyPI: every script is standard-library
-# Python.
+# Redraws the name plate, the charts, the stats card and the game from the live
+# contribution calendar, then commits the new SVGs to main, which is where the
+# README loads them from. Nothing is installed from PyPI: every script is
+# standard-library Python.
 
 on:
   schedule:
@@ -24,11 +24,14 @@ jobs:
           python-version: "3.11"
 
       - name: Draw the art
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/fetch_contributions.py
           python3 scripts/render_name.py
           python3 scripts/render_facts.py
           python3 scripts/render_activity.py
+          python3 scripts/render_stats.py
           python3 scripts/render_shooter.py
 
       - name: Commit the redrawn panels
