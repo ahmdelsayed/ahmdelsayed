@@ -172,12 +172,33 @@ def build(theme_name, at=None):
                                     (ph + 1.4, f"{min(base + 0.30, 0.6):.2f}"),
                                     (ph + 2.9, f"{base:.2f}"), (CYCLE, f"{base:.2f}")])]))
 
+    scored = sorted([(d["count"], d["level"], c, r) for (c, r), d in cells.items() if d["count"] > 0],
+                    reverse=True)
+    if not scored:
+        scored = [(1, 1, c, r) for (c, r) in cells]
+
+    # every shot has a launch time; the brick it hits dies at t0 + 0.24 and
+    # stays gone until the patrol loop starts over
+    shots = []
+    for k in range(SHOTS):
+        count, level, c, r = scored[k % len(scored)]
+        t0 = 0.2 + k * (CYCLE - 0.7) / SHOTS
+        shots.append((k, t0, c, r))
+    death = {}
+    for k, t0, c, r in shots:
+        death.setdefault((c, r), t0 + 0.24)
+
     # the calendar itself: this is what the ship shoots at
     for (c, r), d in sorted(cells.items()):
-        els.append(El("rect", dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
-                                   width=f"{cell:.2f}", height=f"{cell:.2f}",
-                                   rx=f"{cell*0.22:.2f}",
-                                   fill=t["ramp"][min(d["level"], 4)])))
+        attrs = dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
+                     width=f"{cell:.2f}", height=f"{cell:.2f}",
+                     rx=f"{cell*0.22:.2f}", fill=t["ramp"][min(d["level"], 4)])
+        td = death.get((c, r))
+        if td is None:
+            els.append(El("rect", attrs))
+        else:
+            els.append(El("rect", attrs,
+                          [("opacity", [(0, 1), (td - 0.01, 1), (td + 0.01, 0), (CYCLE, 0)])]))
 
     x0, x1 = gx + 26, gx + grid_w - 26
     ship_keys = [(0, f"{x0:.1f},{ship_y:.1f}"), (CYCLE / 2, f"{x1:.1f},{ship_y:.1f}"),
@@ -187,14 +208,7 @@ def build(theme_name, at=None):
         f = (time / CYCLE) * 2
         return x0 + (x1 - x0) * (f if f <= 1 else 2 - f)
 
-    scored = sorted([(d["count"], d["level"], c, r) for (c, r), d in cells.items() if d["count"] > 0],
-                    reverse=True)
-    if not scored:
-        scored = [(1, 1, c, r) for (c, r) in cells]
-
-    for k in range(SHOTS):
-        count, level, c, r = scored[k % len(scored)]
-        t0 = 0.2 + k * (CYCLE - 0.7) / SHOTS
+    for k, t0, c, r in shots:
         sx = ship_x(t0)
         nose = ship_y - 16
         tx, ty = cx(c), cy(r)
@@ -225,6 +239,18 @@ def build(theme_name, at=None):
                                      stroke=t["hit"], opacity=0, **{"stroke-width": 1.4}),
                       [("r", [(0, 1.5), (t0 + 0.24, 1.5), (t0 + 0.72, 13)]),
                        ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.28, 0.85), (t0 + 0.72, 0)])]))
+        # the brick itself breaks apart: six shards fly out and fade
+        for i, (dx, dy, rot) in enumerate([(9, -11, 40), (-9, -12, -35), (12, 6, 25),
+                                           (-11, 7, -30), (5, -14, 15), (-6, 12, -20)]):
+            els.append(El("rect", dict(x=f"{tx - 1.6:.1f}", y=f"{ty - 1.6:.1f}",
+                                       width="3.2", height="3.2", rx="0.8",
+                                       fill=t["ramp"][min(level + 1, 4)], opacity=0),
+                          [("x", [(0, f"{tx - 1.6:.1f}"), (t0 + 0.24, f"{tx - 1.6:.1f}"),
+                                  (t0 + 0.78, f"{tx - 1.6 + dx:.1f}")]),
+                           ("y", [(0, f"{ty - 1.6:.1f}"), (t0 + 0.24, f"{ty - 1.6:.1f}"),
+                                  (t0 + 0.78, f"{ty - 1.6 + dy:.1f}")]),
+                           ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.26, 1),
+                                        (t0 + 0.78, 0)])]))
         for dx, dy in [(11, -10), (-10, -12), (14, 5), (-13, 4)]:
             els.append(El("circle", dict(cx=f"{tx:.1f}", cy=f"{ty:.1f}", r=1.9,
                                          fill=t["hud"], opacity=0),
@@ -237,10 +263,19 @@ def build(theme_name, at=None):
 
     # score, bottom left, kept small so it reads as a game HUD and not a label
     total = sum(d["count"] for d in cells.values())
-    hud = El("text", dict(x="22", y=f"{h-13:.0f}", fill=t["hud"], opacity="0.55",
-                          **{"font-family": "'Courier New', monospace", "font-size": 11,
-                             "letter-spacing": "1.6"}),
-             raw=f"SCORE {total:05d}")
+    hud_parts = []
+    step = max(1, total // SHOTS)
+    for k, t0, c, r in shots:
+        val = min(total, step * (k + 1))
+        start = 0.0 if k == 0 else t0 + 0.24
+        end = CYCLE if k == len(shots) - 1 else t0 + 0.24 + 0.001
+        hud_parts.append(El("text", dict(x="22", y=f"{h-13:.0f}", fill=t["hud"], opacity=0,
+                                         **{"font-family": "'Courier New', monospace",
+                                            "font-size": 11, "letter-spacing": "1.6"}),
+                                [("opacity", [(0, 0), (start, 0.55), (end, 0.55),
+                                              (min(end + 0.02, CYCLE), 0), (CYCLE, 0)])],
+                                raw=f"SCORE {val:05d}"))
+    hud = El("g", dict(), raw="".join(x.render(at) for x in hud_parts))
 
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" '
             f'viewBox="0 0 {W} {h:.0f}" role="img" aria-label="A ship shooting through my contribution graph">',
