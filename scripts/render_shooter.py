@@ -188,7 +188,7 @@ def build(theme_name, at=None):
             if (c, r) not in lit:
                 els.append(f'<rect {box} fill="{t["levels"][base_level(c, r)]}"/>')
                 continue
-            bright = t["levels"][4] if (c * 3 + r) % 7 == 0 else t["levels"][3]
+            bright = t["levels"][3]
             draw = LEAD * 0.5 + 0.018 * c
             td = hit[(c, r)]
             els.append(f'<rect {box} fill="{t["levels"][0]}"/>')
@@ -250,8 +250,8 @@ def build(theme_name, at=None):
                    f'font-family="\'Courier New\', monospace" font-size="11" '
                    f'letter-spacing="1.6">SCORE {done:05d}</text>')
     for k, (t0, c, r) in enumerate([] if at is not None else shots):
-        start = 0.0 if k == 0 else t0 + FLIGHT
-        end = cycle if k == len(shots) - 1 else shots[k + 1][0] + FLIGHT - 0.01
+        start = 0.0 if k == 0 else t0 + FLIGHT + 0.02
+        end = cycle if k == len(shots) - 1 else shots[k + 1][0] + FLIGHT - 0.02
         els.append(
             f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0" '
             f'font-family="\'Courier New\', monospace" font-size="11" letter-spacing="1.6">'
