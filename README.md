@@ -66,7 +66,7 @@
   </tr>
 </table>
 
-<p><sub>Also: n8n automation &middot; Groq LLM &middot; OCR.space &middot; Face++ face match &middot; OpenGL &middot; SQL Server &middot; Tkinter &middot; Streamlit &middot; NumPy &middot; pandas &middot; Matplotlib &middot; Jupyter</sub></p>
+<p><sub>Also: n8n automation &middot; OpenGL &middot; SQL Server &middot; Tkinter &middot; Streamlit &middot; NumPy &middot; pandas &middot; Matplotlib &middot; Jupyter</sub></p>
 
 <h3>By language</h3>
 
