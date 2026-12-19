@@ -19,13 +19,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W = 880
 COLS, ROWS = 53, 7
-GAP = 3.0
-PAD = 14.0
+GAP = 2.0
+PAD = 8.0
 TOP = 14.0
 BAND = 112.0         # the empty space under the grid that the ship patrols
 SHIP_SCALE = 1.75    # the sprite is drawn about 40px wide, then scaled up
-CYCLE = 6.0
-SHOTS = 14
+CYCLE = 12.0
+SHOTS = 18
 STARS = 90
 
 THEMES = {
@@ -186,12 +186,34 @@ def build(theme_name, at=None):
     if not scored:
         scored = [(1, 1, c, r) for (c, r) in cells]
 
+    x0, x1 = gx + 26, gx + grid_w - 26
+
+    def ship_x(time):
+        f = (time / CYCLE) * 2
+        return x0 + (x1 - x0) * (f if f <= 1 else 2 - f)
+
     # every shot has a launch time; the brick it hits dies at t0 + 0.24 and
-    # stays gone until the patrol loop starts over
+    # stays gone until the patrol loop starts over. Each shot picks the brick
+    # nearest to where the ship actually is at that moment, preferring the
+    # busiest days, so the bolt flies almost straight up and lands on a brick.
+    used = set()
     shots = []
+    pool = [(c, r) for (c, r) in cells]
     for k in range(SHOTS):
-        count, level, c, r = scored[k % len(scored)]
         t0 = 0.2 + k * (CYCLE - 0.7) / SHOTS
+        sx = ship_x(t0)
+        best = None
+        for c, r in pool:
+            if (c, r) in used:
+                continue
+            d = cells[(c, r)]
+            cost = abs(cx(c) - sx) - 1.6 * min(d["count"], 12)
+            if best is None or cost < best[0]:
+                best = (cost, c, r)
+        if best is None:
+            continue
+        _, c, r = best
+        used.add((c, r))
         shots.append((k, t0, c, r))
     death = {}
     for k, t0, c, r in shots:
@@ -214,14 +236,6 @@ def build(theme_name, at=None):
                 els.append(El("rect", attrs,
                               [("opacity", [(0, 1), (td - 0.01, 1), (td + 0.01, 0), (CYCLE, 0)])]))
 
-    x0, x1 = gx + 26, gx + grid_w - 26
-    ship_keys = [(0, f"{x0:.1f},{ship_y:.1f}"), (CYCLE / 2, f"{x1:.1f},{ship_y:.1f}"),
-                 (CYCLE, f"{x0:.1f},{ship_y:.1f}")]
-
-    def ship_x(time):
-        f = (time / CYCLE) * 2
-        return x0 + (x1 - x0) * (f if f <= 1 else 2 - f)
-
     for k, t0, c, r in shots:
         sx = ship_x(t0)
         nose = ship_y - 21 * SHIP_SCALE
@@ -230,16 +244,22 @@ def build(theme_name, at=None):
         els.append(El("circle", dict(cx=f"{sx:.1f}", cy=f"{nose:.1f}", r=4.6,
                                      fill=t["bolt"], opacity=0),
                       [("opacity", [(0, 0), (t0, 0), (t0 + 0.03, 0.95), (t0 + 0.12, 0)])]))
-        # the bolt: a faint wide trail plus a bright core, travelling upward
-        length = 20.0
+        # the bolt: a faint wide trail plus a bright core. It leaves the nose and
+        # lands exactly on the centre of the brick it breaks, so a bolt never
+        # travels through empty space and no brick breaks without a bolt.
+        length = 22.0
         for width, op in ((8, 0.20), (3.0, 1)):
             els.append(El("line", dict(x1=f"{sx:.1f}", y1=f"{nose + length:.1f}", x2=f"{sx:.1f}",
                                        y2=f"{nose:.1f}", stroke=t["bolt"],
                                        **{"stroke-width": width, "stroke-linecap": "round",
                                           "opacity": 0}),
-                          [("y1", [(0, f"{nose + length:.1f}"), (t0, f"{nose + length:.1f}"),
+                          [("x1", [(0, f"{sx:.1f}"), (t0, f"{sx:.1f}"),
+                                   (t0 + 0.24, f"{tx:.1f}"), (t0 + 0.25, f"{tx:.1f}")]),
+                           ("y1", [(0, f"{nose + length:.1f}"), (t0, f"{nose + length:.1f}"),
                                    (t0 + 0.24, f"{ty + length:.1f}"),
                                    (t0 + 0.25, f"{ty + length:.1f}")]),
+                           ("x2", [(0, f"{sx:.1f}"), (t0, f"{sx:.1f}"),
+                                   (t0 + 0.24, f"{tx:.1f}"), (t0 + 0.25, f"{tx:.1f}")]),
                            ("y2", [(0, f"{nose:.1f}"), (t0, f"{nose:.1f}"),
                                    (t0 + 0.24, f"{ty:.1f}"), (t0 + 0.25, f"{ty:.1f}")]),
                            ("opacity", [(0, 0), (t0, 0), (t0 + 0.02, op),
@@ -288,6 +308,18 @@ def build(theme_name, at=None):
                            ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.25, 0.95),
                                         (t0 + 0.62, 0)])]))
 
+    # the run timer: a bar along the bottom that fills as the cycle advances,
+    # then snaps back to empty when the patrol starts over
+    bar_y = h - 7
+    els.append(El("rect", dict(x=f"{gx:.1f}", y=f"{bar_y:.1f}", width=f"{grid_w:.1f}",
+                               height="3.5", rx="1.75", fill=t["edge"], opacity="0.9")))
+    els.append(El("rect", dict(x=f"{gx:.1f}", y=f"{bar_y:.1f}", width=f"{grid_w:.1f}",
+                               height="3.5", rx="1.75", fill=t["hud"], opacity="0.95",
+                               style=f"transform-box:fill-box;transform-origin:left center;"
+                                     f"animation:prog {CYCLE}s linear infinite" if at is None
+                                     else f"transform-box:fill-box;transform-origin:left center;"
+                                          f"transform:scaleX({at/CYCLE:.4f})")))
+
     # score, bottom left, kept small so it reads as a game HUD and not a label
     total = sum(d["count"] for d in cells.values())
     hud_parts = []
@@ -320,7 +352,8 @@ def build(theme_name, at=None):
             f'<style>@keyframes patrol{{'
             f'0%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}'
             f'50%{{transform:translate({x1:.1f}px,{ship_y:.1f}px)}}'
-            f'100%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}}}</style>')
+            f'100%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}}}'
+            f'@keyframes prog{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}</style>')
         ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, SHIP_SCALE)}</g>'
     else:
         ship = (f'<g transform="translate({ship_x(at):.1f},{ship_y:.1f})">'
