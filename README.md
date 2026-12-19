@@ -9,10 +9,8 @@
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a>
-  <a href="https://discord.com/users/726111663362670613"><img src="https://img.shields.io/badge/Discord-chat-0B2F66?style=for-the-badge&logo=discord&logoColor=5B9DFF&labelColor=0B0F14" alt="Discord" /></a><!--
-  LINKEDIN SLOT - one line, paste it here when the URL is settled:
-  <a href="LINKEDIN_URL"><img src="https://img.shields.io/badge/LinkedIn-NAME-0B2F66?style=for-the-badge&logo=linkedin&logoColor=5B9DFF&labelColor=0B0F14" alt="LinkedIn" /></a>
---><!--
+  <a href="https://discord.com/users/726111663362670613"><img src="https://img.shields.io/badge/Discord-chat-0B2F66?style=for-the-badge&logo=discord&logoColor=5B9DFF&labelColor=0B0F14" alt="Discord" /></a>
+  <a href="https://www.linkedin.com/in/ahmdelsayed"><img src="https://img.shields.io/badge/LinkedIn-ahmdelsayed-0B2F66?style=for-the-badge&logo=linkedin&logoColor=5B9DFF&labelColor=0B0F14" alt="LinkedIn" /></a><!--
   EMAIL SLOT - one line, paste it here when the address is settled:
   <a href="mailto:ADDRESS"><img src="https://img.shields.io/badge/Email-ADDRESS-0B2F66?style=for-the-badge&logo=gmail&logoColor=5B9DFF&labelColor=0B0F14" alt="Email" /></a>
 -->
@@ -155,8 +153,9 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
                       letter-spacing and the rules above and below.
    3. The line under  the <sub> sentence under the name. Type anything.
    4. Socials         the buttons under the banner are shields.io for-the-badge
-                      images inside <a href="LINK">. GitHub and Discord are live;
-                      the Discord one links to his profile by user ID.
+                      images inside <a href="LINK">. GitHub, LinkedIn and Discord
+                      are live; the Discord one links to his profile by user ID.
+                      The email button is still in the comment below them.
                       The LinkedIn and Gmail buttons are sitting in the comments
                       right next to the GitHub one: uncomment the line and fill
                       in the URL or the mailto: address.
