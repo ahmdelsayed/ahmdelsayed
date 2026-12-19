@@ -56,14 +56,13 @@ focus:      automation and web apps
 languages:  [Python, JavaScript, Java,
              C++, SQL, HTML, CSS]
 frameworks: [React, FastAPI, Flask,
-             Tailwind, Vite,
-             Streamlit, Tkinter,
-             Java Swing]
-databases:  [PostgreSQL, Neon,
-             SQL Server, SQLite]
-hosting:    [Railway, Vercel]
+             Tailwind, Vite, Streamlit]
+databases:  [PostgreSQL, SQL Server,
+             SQLite]
+hosting:    [Railway, Vercel, Neon]
 services:   [Groq, n8n, OCR.space,
              Face++, Google Sheets]
+ui:         [Tkinter, Java Swing]
 tools:      [Docker, Git, GitHub,
              VS Code, Visual Studio,
              Cisco Packet Tracer]
