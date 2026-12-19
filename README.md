@@ -162,8 +162,9 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
                       this repo: the name, the line under it and the gradients
                       all live in those scripts, so nothing depends on a
                       third-party renderer. The page shows output/banner.gif and
-                      output/footer.gif, the same artwork with a slow light
-                      sweep, because GitHub does not run CSS animation inside a
+                      output/footer.gif, the same artwork with its wave line
+                      drifting slowly and evenly over an eight-second loop,
+                      because GitHub does not run CSS animation inside a
                       README image.
   10. Quick info     a fenced yaml block: name, location, focus, hosting, data
                       and the tools that are not already icons above. Lines stay
