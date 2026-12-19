@@ -27,7 +27,7 @@ SHIP_SCALE = 1.7      # the sprite is drawn about 40px wide, then scaled up
 NOSE = 21 * SHIP_SCALE  # nose offset above the sprite centre
 LEAD = 1.0            # the name draws itself in before the first shot
 TAIL = 1.7            # hold with the name gone, then the loop starts over
-FLIGHT = 0.15         # bolt travel time from nose to cell
+FLIGHT = 0.24         # bolt travel time from nose to cell
 STARS = 80
 
 THEMES = {
@@ -52,7 +52,7 @@ GLYPHS = {
     "S": ["###", "#..", "###", "..#", "###"],
     "Y": ["#.#", "#.#", ".#.", ".#.", ".#."],
 }
-LINES = (("AHMED", 0), ("ELSAYED", 6))
+LINES = (("AHMED", 3),)
 
 
 def name_cells():
@@ -94,7 +94,7 @@ def schedule(lit, geom):
             t += 0.16
         else:
             dc = abs(c - prev)
-            t += 0.13 + (0.055 * min(dc, 4) if dc else 0.0)
+            t += 0.30 + (0.09 * min(dc, 4) if dc else 0.0)
         times.append(t)
         prev = c
     cycle = t + FLIGHT + 0.9 + TAIL
@@ -200,32 +200,46 @@ def build(theme_name, at=None):
             elif draw + 0.10 <= at < td:
                 els.append(f'<rect {box} fill="{bright}"/>')
 
-    # every bolt leaves the nose and lands on the cell it was aimed at
+    # every bolt leaves the nose and lands on the cell it was aimed at. The
+    # path is drawn in STEPS positions rather than two, so the eye follows it
+    # the whole way instead of seeing a dot appear at the target.
+    STEPS = 16
+    TAIL = 34.0
+
+    def travel(t0, start_y, end_y):
+        keys = [(0, f"{start_y:.1f}"), (t0, f"{start_y:.1f}")]
+        for i in range(1, STEPS + 1):
+            f = i / STEPS
+            keys.append((t0 + FLIGHT * f, f"{start_y + (end_y - start_y) * f:.1f}"))
+        keys.append((t0 + FLIGHT + 0.04, f"{end_y:.1f}"))
+        return keys
+
     for k, (t0, c, r) in enumerate(shots):
         sx, sy = ship_x(t0), ship_y - NOSE
         tx, ty = cx(c), cy(r)
         if at is not None:
-            if t0 <= at <= t0 + FLIGHT + 0.02:
+            if t0 <= at <= t0 + FLIGHT + 0.04:
                 f = min(max((at - t0) / FLIGHT, 0.0), 1.0)
                 y2 = sy + (ty - sy) * f
-                els.append(f'<line x1="{sx:.1f}" y1="{sy+26:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
+                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
                            f'stroke="{t["bolt"]}" stroke-width="7.5" stroke-linecap="round" '
                            f'opacity="0.18"/>')
-                els.append(f'<line x1="{sx:.1f}" y1="{sy+26:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
+                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
                            f'stroke="{t["bolt"]}" stroke-width="2.8" stroke-linecap="round"/>')
-            elif at >= t0 + FLIGHT and at <= t0 + FLIGHT + 0.10:
-                els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="5" fill="{t["bolt"]}" '
-                           f'opacity="0.7"/>')
+                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="4.2" fill="{t["bolt"]}"/>')
             continue
-        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.4" fill="{t["bolt"]}" opacity="0">'
-                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.95),(t0+0.10,0)], cycle)}</circle>')
-        for width, op in ((7.5, 0.18), (2.8, 1)):
+        on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
+                  (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
+        for width, op in ((9.0, 0.18), (3.2, 1)):
             els.append(
-                f'<line x1="{sx:.1f}" y1="{sy+26:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
+                f'<line x1="{sx:.1f}" y1="{sy+TAIL:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
                 f'stroke="{t["bolt"]}" stroke-width="{width}" stroke-linecap="round" opacity="0">'
-                f'{animate("y1", [(0, f"{sy+26:.1f}"), (t0, f"{sy+26:.1f}"), (t0+FLIGHT, f"{ty+26:.1f}"), (t0+FLIGHT+0.01, f"{ty+26:.1f}")], cycle)}'
-                f'{animate("y2", [(0, f"{sy:.1f}"), (t0, f"{sy:.1f}"), (t0+FLIGHT, f"{ty:.1f}"), (t0+FLIGHT+0.01, f"{ty:.1f}")], cycle)}'
-                f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0)], cycle)}</line>')
+                f'{animate("y2", travel(t0, sy, ty), cycle)}'
+                f'{animate("y1", travel(t0, sy + TAIL, ty + TAIL), cycle)}'
+                f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
+        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.2" fill="{t["bolt"]}" opacity="0">'
+                   f'{animate("cy", travel(t0, sy, ty), cycle)}'
+                   f'{animate("opacity", on_off, cycle)}</circle>')
 
     # progress bar: fills across the run, snaps back when the name returns
     bar_y = h - 7
