@@ -57,24 +57,19 @@ located_in: Egypt
 
 focus:      automation and web apps
 
-languages:  [Python, JavaScript, Java,
-             C++, SQL, HTML, CSS]
+languages:  [Python, JavaScript, Java, C++, SQL, HTML, CSS]
 
-frameworks: [React, FastAPI, Flask,
-             Tailwind, Vite, Streamlit]
+frameworks: [React, FastAPI, Flask, Tailwind, Vite, Streamlit]
 
-databases:  [PostgreSQL, SQL Server,
-             SQLite]
+databases:  [PostgreSQL, SQL Server, SQLite]
 
 hosting:    [Railway, Vercel, Neon]
 
-services:   [Groq, n8n, OCR.space,
-             Face++, Google Sheets]
+services:   [Groq, n8n, OCR.space, Face++, Google Sheets]
+             
 ui:         [Tkinter, Java Swing]
 
-tools:      [Docker, Git, GitHub,
-             VS Code, Visual Studio,
-             Cisco Packet Tracer]
+tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
 ```
 
 <h3>Current focus</h3>
