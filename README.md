@@ -1,28 +1,25 @@
 <!--
   Nothing on this page is a frozen picture. The cards are links that redraw
-  themselves, the drawn panels are regenerated every day by a GitHub Action in
-  this repo, and the game comes from its own Action. One line per element in "HOW TO CHANGE THIS" at the
-  bottom, so anything here can be edited by changing a word.
+  themselves, and the drawn panels are regenerated every day by a GitHub Action
+  in this repo. One line per element in "HOW TO CHANGE THIS" at the bottom, so
+  anything here can be edited by changing a word.
 -->
+
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B2A55,55:2F6FD0,100:5B9DFF&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
+
+<p align="center">
+  <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a><!--
+  LINKEDIN SLOT - one line, paste it here when the URL is settled:
+  <a href="LINKEDIN_URL"><img src="https://img.shields.io/badge/LinkedIn-NAME-0B2F66?style=for-the-badge&logo=linkedin&logoColor=5B9DFF&labelColor=0B0F14" alt="LinkedIn" /></a>
+--><!--
+  EMAIL SLOT - one line, paste it here when the address is settled:
+  <a href="mailto:ADDRESS"><img src="https://img.shields.io/badge/Email-ADDRESS-0B2F66?style=for-the-badge&logo=gmail&logoColor=5B9DFF&labelColor=0B0F14" alt="Email" /></a>
+-->
+</p>
 
 <table>
 <tr>
 <td width="300" valign="top">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/name-dark.svg" />
-  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/name-light.svg" width="290" alt="Ahmed Elsayed" />
-</picture>
-
-<p><sub>I build web apps, APIs, and the automation that connects them.</sub></p>
-
-<p><a href="https://github.com/ahmdelsayed"><img src="https://skillicons.dev/icons?i=github" width="40" alt="GitHub" /></a><!--
-  LINKEDIN SLOT - one line, paste it here when the URL is settled:
-  <a href="LINKEDIN_URL"><img src="https://skillicons.dev/icons?i=linkedin" width="40" alt="LinkedIn" /></a>
---><!--
-  EMAIL SLOT - one line, paste it here when the address is settled:
-  <a href="mailto:ADDRESS"><img src="https://skillicons.dev/icons?i=gmail" width="40" alt="Email" /></a>
---></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg" />
@@ -68,6 +65,37 @@
 
 <p><sub>Also: n8n automation &middot; Cisco Packet Tracer &middot; Java Swing &middot; OpenGL &middot; SQL Server &middot; Tkinter &middot; Streamlit &middot; NumPy &middot; pandas &middot; Matplotlib &middot; Jupyter</sub></p>
 
+<table>
+<tr>
+<td width="430" valign="top">
+
+<h3>Quick info</h3>
+
+```yaml
+name:        Ahmed Elsayed
+located_in:  Egypt
+focus:       web apps, APIs and the automation between them
+languages:   [Python, JavaScript, Java, C++, SQL, HTML, CSS]
+frameworks:  [React, FastAPI, Flask, Tailwind, Vite]
+databases:   [PostgreSQL, SQLite, SQL Server]
+tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
+             [Tkinter, OpenGL, Cisco Packet Tracer]
+```
+
+</td>
+<td width="30"></td>
+<td width="420" valign="top">
+
+<h3>Current focus</h3>
+
+- **OnboardX** - n8n workflows that read documents and answer questions with Groq, OCR.space and Face++
+- **This page** - Python scripts that redraw the art from the live contribution calendar every night
+- **Pixel Breakout** - an OpenGL take on brick breaker, written in C++
+
+</td>
+</tr>
+</table>
+
 <h3>By language</h3>
 
 <p align="center">
@@ -99,6 +127,13 @@
   <img width="880" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
 </picture>
 
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=ahmdelsayed&label=PROFILE+VIEWS&style=for-the-badge&color=2F6FD0&labelColor=0B0F14" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/ahmdelsayed?style=for-the-badge&label=FOLLOWERS&color=2F6FD0&labelColor=0B0F14&logo=github&logoColor=E6EDF3" alt="Followers" />
+</p>
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:5B9DFF,60:2F6FD0,100:0B2A55&height=130&section=footer&fontSize=18&fontColor=E6EDF3&text=thanks%20for%20stopping%20by" />
+
 <!--
   ============================ HOW TO CHANGE THIS ============================
   Nothing here is a frozen picture. The two language cards are links that redraw
@@ -118,7 +153,8 @@
                       scripts/render_name.py: the two words, the size, the
                       letter-spacing and the rules above and below.
    3. The line under  the <sub> sentence under the name. Type anything.
-   4. Socials         each button is <a href="LINK"> plus an icons?i=NAME image.
+   4. Socials         the buttons under the banner are shields.io for-the-badge
+                      images inside <a href="LINK">.
                       The LinkedIn and Gmail buttons are sitting in the comments
                       right next to the GitHub one: uncomment the line and fill
                       in the URL or the mailto: address.
@@ -153,7 +189,17 @@
                       cockpit, bolt, glow, hit, hud. Every cell of the grid is
                       drawn as a brick; the contribution level only picks the
                       shade, which is why the wall is always full.
-  10. The palette     the whole page uses 0B0F14 (near black), 5B9DFF (ice
+  10. The banner     the capsule-render image at the top: text= is the name,
+                      desc= the line under it, color= the three gradient stops,
+                      fontColor= the text. The footer at the bottom is the same
+                      service with section=footer.
+  11. Quick info     the yaml block and the Current focus list are plain text in
+                      the README, not images. Edit the lines in place and keep
+                      them to things the repos can prove.
+  12. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
+                      read username=ahmdelsayed from GitHub, so they stay current
+                      and nothing is stored here.
+  13. The palette     the whole page uses 0B0F14 (near black), 5B9DFF (ice
                       blue), E6EDF3 (text) and 8B98A5 (muted). Change those codes
                       in the links and in the five scripts and the page changes
                       with them.
