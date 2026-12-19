@@ -74,6 +74,47 @@ def streaks(days):
     return current, longest
 
 
+def api(path, token=None):
+    """One authenticated REST call, or None if it fails. Token comes from Actions."""
+    headers = {"User-Agent": "profile-readme-bot/1.0", "Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request("https://api.github.com" + path, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as e:  # noqa: BLE001 - a missing number must never break the art
+        print("api %s failed: %s" % (path, e), file=sys.stderr)
+        return None
+
+
+def extras(token):
+    """Stars, pull requests, issues and contributed-to repos, from the same run."""
+    out = {"stars": 0, "pull_requests": 0, "issues": 0, "contributed_to": 0}
+    repos = api("/users/%s/repos?per_page=100&type=owner" % USERNAME, token)
+    if isinstance(repos, list):
+        out["stars"] = sum(int(r.get("stargazers_count") or 0) for r in repos)
+    for key, q in (("pull_requests", "type:pr"), ("issues", "type:issue")):
+        d = api("/search/issues?q=author:%s+%s&per_page=1" % (USERNAME, q), token)
+        if isinstance(d, dict):
+            out[key] = int(d.get("total_count") or 0)
+    if token:
+        body = json.dumps({"query": 'query{user(login:"%s"){repositoriesContributedTo(first:1,'
+                                    'contributionTypes:[COMMIT,ISSUE,PULL_REQUEST]){totalCount}}}'
+                                    % USERNAME}).encode()
+        req = urllib.request.Request("https://api.github.com/graphql", data=body,
+                                     headers={"Authorization": "Bearer " + token,
+                                              "User-Agent": "profile-readme-bot/1.0",
+                                              "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.loads(r.read().decode("utf-8", "replace"))
+            out["contributed_to"] = int(d["data"]["user"]["repositoriesContributedTo"]["totalCount"])
+        except Exception as e:  # noqa: BLE001
+            print("graphql failed: %s" % e, file=sys.stderr)
+    return out
+
+
 def public_repos():
     """Repo count straight from the public API. Falls back to 0 if it is rate limited."""
     req = urllib.request.Request(
@@ -129,6 +170,7 @@ def main():
         "longest_streak": longest,
         "busiest": {"date": best["date"], "count": best["count"]},
         "monthly": monthly,
+        "extras": extras(os.environ.get("GITHUB_TOKEN")),
         "days": days,
     }
 
