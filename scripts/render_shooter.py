@@ -259,10 +259,10 @@ def build(theme_name, at=None):
             f'0%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}'
             f'50%{{transform:translate({x1:.1f}px,{ship_y:.1f}px)}}'
             f'100%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}}}</style>')
-        ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, 1.15)}</g>'
+        ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, 1.5)}</g>'
     else:
         ship = (f'<g transform="translate({ship_x(at):.1f},{ship_y:.1f})">'
-                f'{ship_sprite(t, 1.15)}</g>')
+                f'{ship_sprite(t, 1.5)}</g>')
     return "".join(head) + body + hud.render(at) + ship + "</svg>", W, h
 
 
