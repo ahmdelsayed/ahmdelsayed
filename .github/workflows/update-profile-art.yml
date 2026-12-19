@@ -34,13 +34,10 @@ jobs:
           python3 scripts/render_stats.py
           python3 scripts/render_shooter.py
 
-      - name: Stamp the README image URLs
-        run: python3 scripts/stamp_readme.py "${{ github.run_number }}"
-
       - name: Commit the redrawn panels
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json output README.md
+          git add data/contributions.json output
           git diff --staged --quiet || git commit -m "redraw the profile panels"
           git push
