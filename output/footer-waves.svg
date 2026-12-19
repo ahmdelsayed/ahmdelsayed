@@ -1,0 +1,21 @@
+<svg width="880" height="150" viewBox="0 0 880 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0aa4db"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="150" fill="#0B0F14"/>
+    <path d="M0 150 L 0 80 Q 220 40 440 70 T 880 45 L 880 150 Z" fill="url(#g)" opacity="0.4">
+      <animate attributeName="d" dur="20s" repeatCount="indefinite"
+        keyTimes="0;0.333;0.667;1" calcMode="spline"
+        keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+        begin="0s" values="M0 150 L 0 80 Q 220 40 440 70 T 880 45 L 880 150 Z;M0 150 L 0 55 Q 220 40 440 60 T 880 70 L 880 150 Z;M0 150 L 0 35 Q 220 65 440 35 T 880 70 L 880 150 Z;M0 150 L 0 80 Q 220 40 440 70 T 880 45 L 880 150 Z"/>
+    </path>
+    <path d="M0 150 L 0 65 Q 220 20 440 50 T 880 40 L 880 150 Z" fill="url(#g)" opacity="0.4">
+      <animate attributeName="d" dur="20s" repeatCount="indefinite"
+        keyTimes="0;0.333;0.667;1" calcMode="spline"
+        keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+        begin="-10s" values="M0 150 L 0 65 Q 220 20 440 50 T 880 40 L 880 150 Z;M0 150 L 0 50 Q 220 80 440 80 T 880 60 L 880 150 Z;M0 150 L 0 55 Q 220 75 440 50 T 880 35 L 880 150 Z;M0 150 L 0 65 Q 220 20 440 50 T 880 40 L 880 150 Z"/>
+    </path>
+</svg>

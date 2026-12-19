@@ -1,0 +1,23 @@
+<svg width="880" height="250" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0aa4db"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="250" fill="#0B0F14"/>
+    <path d="M0 0 L 0 170 Q 220 210 440 180 T 880 205 L 880 0 Z" fill="url(#g)" opacity="0.4">
+      <animate attributeName="d" dur="20s" repeatCount="indefinite"
+        keyTimes="0;0.333;0.667;1" calcMode="spline"
+        keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+        begin="0s" values="M0 0 L 0 170 Q 220 210 440 180 T 880 205 L 880 0 Z;M0 0 L 0 195 Q 220 210 440 190 T 880 180 L 880 0 Z;M0 0 L 0 215 Q 220 185 440 215 T 880 180 L 880 0 Z;M0 0 L 0 170 Q 220 210 440 180 T 880 205 L 880 0 Z"/>
+    </path>
+    <path d="M0 0 L 0 185 Q 220 230 440 200 T 880 210 L 880 0 Z" fill="url(#g)" opacity="0.4">
+      <animate attributeName="d" dur="20s" repeatCount="indefinite"
+        keyTimes="0;0.333;0.667;1" calcMode="spline"
+        keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+        begin="-10s" values="M0 0 L 0 185 Q 220 230 440 200 T 880 210 L 880 0 Z;M0 0 L 0 200 Q 220 170 440 170 T 880 190 L 880 0 Z;M0 0 L 0 195 Q 220 175 440 200 T 880 215 L 880 0 Z;M0 0 L 0 185 Q 220 230 440 200 T 880 210 L 880 0 Z"/>
+    </path>
+  <text x="50%" y="40%" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="60" font-weight="700" fill="#ffffff">Ahmed Elsayed</text>
+  <text x="50%" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" fill="#ffffff" opacity="0.92">I build web apps, APIs, and the automation that connects them.</text>
+</svg>
