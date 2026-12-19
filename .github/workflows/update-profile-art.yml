@@ -1,0 +1,40 @@
+name: Update profile art
+
+# Redraws the name plate, the charts and the game from the live contribution
+# calendar, then commits the new SVGs to main, which is where the README loads
+# them from. Nothing is installed from PyPI: every script is standard-library
+# Python.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"      # once a day, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Draw the art
+        run: |
+          python3 scripts/fetch_contributions.py
+          python3 scripts/render_name.py
+          python3 scripts/render_facts.py
+          python3 scripts/render_activity.py
+          python3 scripts/render_shooter.py
+
+      - name: Commit the redrawn panels
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json output
+          git diff --staged --quiet || git commit -m "redraw the profile panels"
+          git push
