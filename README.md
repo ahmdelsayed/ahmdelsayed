@@ -5,7 +5,7 @@
   anything here can be edited by changing a word.
 -->
 
-<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F14,55:123E7A,100:2F6FD0&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:05070A,42:0C2036,100:1E4E8C&height=190&section=header&text=Ahmed%20Elsayed&fontSize=54&fontColor=F7FAFF&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17&descColor=C6DAF2" />
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF" alt="GitHub" /></a>
@@ -16,10 +16,10 @@
 -->
 </p>
 
-<p align="center">
+<p align="left">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg" />
-  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg" width="300" alt="Contribution totals: computed from the live calendar every day" />
+  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg" width="264" alt="Contribution totals: computed from the live calendar every day" />
 </picture>
 </p>
 
@@ -52,16 +52,21 @@
 
 <h3>Quick info</h3>
 
-<p>
-<b>name</b> Ahmed Elsayed<br />
-<b>located_in</b> Egypt<br />
-<b>focus</b> web apps, APIs and automation<br />
-<b>languages</b> Python, JavaScript, Java, C++, SQL, HTML, CSS<br />
-<b>frameworks</b> React, FastAPI, Flask, Tailwind, Vite<br />
-<b>databases</b> PostgreSQL, Neon Postgres, SQLite, SQL Server<br />
-<b>hosting</b> Railway, Vercel<br />
-<b>tools</b> Docker, Git, GitHub, VS Code, Visual Studio, n8n, Groq, Tkinter, OpenGL, Cisco Packet Tracer
-</p>
+```yaml
+name:        Ahmed Elsayed
+located_in:  Egypt
+focus:       web apps, APIs and automation
+languages:   [Python, JavaScript, Java, C++,
+              SQL, HTML, CSS]
+frameworks:  [React, FastAPI, Flask, Tailwind,
+              Vite]
+databases:   [PostgreSQL, Neon Postgres,
+              SQLite, SQL Server]
+hosting:     [Railway, Vercel]
+tools:       [Docker, Git, GitHub, VS Code,
+              Visual Studio, n8n, Groq, Tkinter,
+              OpenGL, Cisco Packet Tracer]
+```
 
 <h3>Current focus</h3>
 
@@ -167,11 +172,9 @@
                       fontColor= the text. The footer at the bottom is the same
                       service with section=footer and no text= at all, so it is
                       only the wave and the gradient.
-  11. Quick info     the labelled lines and the Current focus list are plain
-                      text in the README, not images and not a code block, so
-                      they wrap on a phone instead of scrolling sideways. Edit
-                      the lines in place and keep them to things the repos can
-                      prove.
+  11. Quick info     the yaml block and the Current focus list are plain text in
+                      the README, not images. Edit the lines in place and keep
+                      them to things the repos can prove.
   12. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
                       read username=ahmdelsayed from GitHub, so they stay current
                       and nothing is stored here.
