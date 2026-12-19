@@ -18,16 +18,16 @@
 
 <p align="left">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg" />
-  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg" width="264" alt="Contribution totals: computed from the live calendar every day" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg?v=24" />
+  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg?v=24" width="264" alt="Contribution totals: computed from the live calendar every day" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
-  <img width="100%" alt="Profile stats: stars, contributions, pull requests, issues, streaks and a computed grade" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg?v=24" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg?v=24" />
+  <img width="100%" alt="Profile stats: stars, contributions, pull requests, issues, streaks and a computed grade" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg?v=24" />
 </picture>
 </p>
 
@@ -99,15 +99,15 @@ graphics:   [OpenGL]
 ### Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
-  <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-dark.svg?v=24" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg?v=24" />
+  <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg?v=24" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
-  <img width="880" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg?v=24" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=24" />
+  <img width="880" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=24" />
 </picture>
 
 <p align="center">
