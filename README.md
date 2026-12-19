@@ -93,7 +93,7 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
   <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
 </picture>
 
-<img width="100%" alt="A ship shooting the letters of my name out of a blue grid" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/game-panel-classic.gif" />
+<img width="100%" alt="A ship shooting the letters of my name out of a blue grid" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/game-panel-classic3.gif" />
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=ahmdelsayed&label=PROFILE+VIEWS&style=for-the-badge&color=2F6FD0&labelColor=0B0F14" alt="Profile views" />
