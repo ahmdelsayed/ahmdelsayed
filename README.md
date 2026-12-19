@@ -1,7 +1,7 @@
 <!--
   Nothing on this page is a frozen picture. The cards are links that redraw
-  themselves, and the three drawn panels are regenerated every day by a GitHub
-  Action in this repo. One line per element in "HOW TO CHANGE THIS" at the
+  themselves, the drawn panels are regenerated every day by a GitHub Action in
+  this repo, and the game comes from its own Action. One line per element in "HOW TO CHANGE THIS" at the
   bottom, so anything here can be edited by changing a word.
 -->
 
@@ -93,11 +93,9 @@
   <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
-  <img alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg" />
-</picture>
+<p align="center">
+  <img alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/game.webp" />
+</p>
 
 <!--
   ============================ HOW TO CHANGE THIS ============================
@@ -145,11 +143,14 @@
    8. Activity chart  drawn by scripts/render_activity.py. The curve is your real
                       weekly counts from data/contributions.json. Colours are in
                       THEMES at the top of that script.
-   9. The game        drawn by scripts/render_shooter.py. Same data file. CYCLE
-                      is the seconds per patrol, SHOTS the shots per patrol,
-                      BAND the space under the grid the ship flies in, and THEMES
-                      holds bg, edge, ramp (five levels), hull, nose, cockpit,
-                      bolt, glow, hit, hud.
+   9. The game        game.webp, drawn by czl9707/gh-space-shooter in
+                      .github/workflows/update-game.yml from the live
+                      contribution calendar. To change the attack pattern edit
+                      strategy (column, row or random); output-path decides the
+                      file name, and it can be a .gif instead. The older drawn
+                      version is still in output/shooter-dark.svg and
+                      shooter-light.svg if he ever wants it back: swap the image
+                      line for those two.
   10. The palette     the whole page uses 0B0F14 (near black), 5B9DFF (ice
                       blue), E6EDF3 (text) and 8B98A5 (muted). Change those codes
                       in the links and in the five scripts and the page changes
