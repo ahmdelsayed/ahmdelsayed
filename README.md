@@ -8,7 +8,8 @@
 <img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B2A55,55:2F6FD0,100:5B9DFF&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
 
 <p align="center">
-  <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a><!--
+  <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a>
+  <a href="https://discord.com/users/726111663362670613"><img src="https://img.shields.io/badge/Discord-chat-0B2F66?style=for-the-badge&logo=discord&logoColor=5B9DFF&labelColor=0B0F14" alt="Discord" /></a><!--
   LINKEDIN SLOT - one line, paste it here when the URL is settled:
   <a href="LINKEDIN_URL"><img src="https://img.shields.io/badge/LinkedIn-NAME-0B2F66?style=for-the-badge&logo=linkedin&logoColor=5B9DFF&labelColor=0B0F14" alt="LinkedIn" /></a>
 --><!--
@@ -154,7 +155,8 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
                       letter-spacing and the rules above and below.
    3. The line under  the <sub> sentence under the name. Type anything.
    4. Socials         the buttons under the banner are shields.io for-the-badge
-                      images inside <a href="LINK">.
+                      images inside <a href="LINK">. GitHub and Discord are live;
+                      the Discord one links to his profile by user ID.
                       The LinkedIn and Gmail buttons are sitting in the comments
                       right next to the GitHub one: uncomment the line and fill
                       in the URL or the mailto: address.
