@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-W = 300
-ROW = 31.0
+W = 264
+ROW = 28.0
 TOP = 14.0
 
 THEMES = {
@@ -43,9 +43,9 @@ def build(theme_name):
            f'aria-label="Contribution totals">']
     for i, (num, label) in enumerate(rows()):
         y = TOP + i * ROW + 16
-        out.append(f'<text x="40" y="{y:.0f}" text-anchor="end" font-family="{FONT}" '
+        out.append(f'<text x="34" y="{y:.0f}" text-anchor="end" font-family="{FONT}" '
                    f'font-size="16" font-weight="700" fill="{t["num"]}">{num}</text>')
-        out.append(f'<text x="52" y="{y:.0f}" font-family="{FONT}" font-size="12" '
+        out.append(f'<text x="44" y="{y:.0f}" font-family="{FONT}" font-size="12" '
                    f'fill="{t["label"]}">{label}</text>')
     out.append("</svg>")
     return "".join(out)
