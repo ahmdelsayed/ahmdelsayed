@@ -250,7 +250,19 @@ def build(theme_name, at=None):
             f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>',
             "</defs>"]
     body = "".join(e.render(at) for e in els)
-    ship = El("g", dict(), [("transform", ship_keys)], raw=ship_sprite(t, 1.15)).render(at)
+    if at is None:
+        # CSS keyframes, not SMIL: animateTransform on the group is ignored by
+        # Chrome when the SVG is loaded through an <img>, which leaves the ship
+        # parked in the top-left corner. CSS transforms do run there.
+        head.append(
+            f'<style>@keyframes patrol{{'
+            f'0%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}'
+            f'50%{{transform:translate({x1:.1f}px,{ship_y:.1f}px)}}'
+            f'100%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}}}</style>')
+        ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, 1.15)}</g>'
+    else:
+        ship = (f'<g transform="translate({ship_x(at):.1f},{ship_y:.1f})">'
+                f'{ship_sprite(t, 1.15)}</g>')
     return "".join(head) + body + hud.render(at) + ship + "</svg>", W, h
 
 
