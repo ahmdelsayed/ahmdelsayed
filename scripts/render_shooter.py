@@ -283,20 +283,36 @@ def build(theme_name, at=None):
                 els.append(f'<g transform="translate({px:.1f},{py:.1f}) '
                            f'rotate({ang:.2f})">{body}</g>')
             continue
-        a = max(t0 / cycle, 0.0) * 100
-        b = min((t0 + FLIGHT) / cycle, 1.0) * 100
-        c_end = min((t0 + FLIGHT + 0.02) / cycle, 1.0) * 100
-        move = f"translate({sx0:.1f}px,{sy0:.1f}px) rotate({ang:.2f}deg)"
-        stop = f"translate({tx:.1f}px,{ty:.1f}px) rotate({ang:.2f}deg)"
-        bolt_kf.append(
-            f'@keyframes bolt{k}{{0%{{opacity:0;transform:{move}}}'
-            f'{a:.3f}%{{opacity:1;transform:{move}}}'
-            f'{b:.3f}%{{opacity:1;transform:{stop}}}'
-            f'{c_end:.3f}%{{opacity:0;transform:{stop}}}'
-            f'100%{{opacity:0;transform:{stop}}}}}')
-        els.append(
-            f'<g style="animation:bolt{k} {cycle:.2f}s linear infinite">'
-            f'{body}</g>')
+        # the bolt is drawn by moving its own coordinates, not by a transform:
+        # a transform animation is not dependable inside the <img> GitHub shows,
+        # while attribute animation is what already drives the ring and the grid
+        L = math.hypot(tx - sx0, ty - sy0) or 1.0
+        ux, uy = (tx - sx0) / L, (ty - sy0) / L
+
+        def axis(a0, a1):
+            return [(0, f"{a0:.1f}"), (t0, f"{a0:.1f}"),
+                    (t0 + FLIGHT, f"{a1:.1f}"), (t0 + FLIGHT + 0.04, f"{a1:.1f}")]
+
+        hx, hy = axis(sx0, tx), axis(sy0, ty)
+        qx = [(tt, f"{float(v) - TAIL * ux:.1f}") for tt, v in hx]
+        qy = [(tt, f"{float(v) - TAIL * uy:.1f}") for tt, v in hy]
+        on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
+                  (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
+        for width, op, col in ((16.0, 0.22, t["halo"]), (9.0, 0.72, t["halo"]),
+                               (4.6, 1.0, t["bolt"])):
+            els.append(
+                f'<line x1="{sx0:.1f}" y1="{sy0 + TAIL:.1f}" '
+                f'x2="{sx0:.1f}" y2="{sy0:.1f}" stroke="{col}" '
+                f'stroke-width="{width}" stroke-linecap="round" opacity="0">'
+                f'{animate("x1", qx, cycle)}{animate("y1", qy, cycle)}'
+                f'{animate("x2", hx, cycle)}{animate("y2", hy, cycle)}'
+                f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
+        els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="8" fill="{t["halo"]}" opacity="0">'
+                   f'{animate("cx", hx, cycle)}{animate("cy", hy, cycle)}'
+                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,0.8),(t0+FLIGHT,0.8),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</circle>')
+        els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="4.6" fill="{t["bolt"]}" opacity="0">'
+                   f'{animate("cx", hx, cycle)}{animate("cy", hy, cycle)}'
+                   f'{animate("opacity", on_off, cycle)}</circle>')
         els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
                    f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
