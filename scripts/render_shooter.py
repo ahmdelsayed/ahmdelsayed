@@ -284,27 +284,25 @@ def build(theme_name, at=None):
                 els.append(f'<g transform="translate({px:.1f},{py:.1f}) '
                            f'rotate({ang:.2f})">{body}</g>')
             continue
-        # the bolt is one group moved by a CSS transform, the same mechanism
-        # that already moves the ship inside the <img> GitHub shows. Two
-        # animations, one property each: the outer group carries it from the
-        # nose to the brick, the inner one shows it only while it is flying.
-        # Its resting transform parks it off the canvas, so if a renderer drops
-        # the animation the bolt is simply absent instead of piling up.
-        a = max(t0 / cycle, 0.0) * 100
-        b = min((t0 + FLIGHT) / cycle, 1.0) * 100
-        c_end = min((t0 + FLIGHT + 0.02) / cycle, 1.0) * 100
-        bolt_kf.append(
-            f'@keyframes bm{k}{{0%{{transform:translate({sx0:.1f}px,-420px)}}'
-            f'{a:.3f}%{{transform:translate({sx0:.1f}px,{sy0:.1f}px)}}'
-            f'{b:.3f}%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}'
-            f'100%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}}}'
-            f'@keyframes bf{k}{{0%{{opacity:0}}{a:.3f}%{{opacity:1}}'
-            f'{b:.3f}%{{opacity:1}}{c_end:.3f}%{{opacity:0}}100%{{opacity:0}}}}')
-        els.append(
-            f'<g transform="translate({sx0:.1f},-420)" '
-            f'style="animation:bm{k} {cycle:.2f}s linear infinite">'
-            f'<g opacity="0" style="animation:bf{k} {cycle:.2f}s linear infinite">'
-            f'{body}</g></g>')
+        # the bolt is drawn by moving its own y coordinates, the one mechanism
+        # that is proven to run inside the <img> GitHub shows: the ring and the
+        # grid already use it. Only y is animated, because the ship holds under
+        # the cell it fires at, so every shot is vertical and the bolt leaves
+        # the nose at the instant it fires. The trail starts at zero length and
+        # grows behind the head, so nothing ever hangs below the ship.
+        yh = [(0, f"{sy0:.1f}"), (t0, f"{sy0:.1f}"),
+              (t0 + FLIGHT, f"{ty:.1f}"), (t0 + FLIGHT + 0.04, f"{ty:.1f}")]
+        yt = [(tt, f"{min(float(v) + TAIL, sy0):.1f}") for tt, v in yh]
+        on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
+                  (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
+        for width, op, col in ((9.0, 0.85, t["halo"]), (4.6, 1.0, t["bolt"])):
+            els.append(
+                f'<line x1="{sx0:.1f}" y1="{sy0:.1f}" x2="{sx0:.1f}" y2="{sy0:.1f}" '
+                f'stroke="{col}" stroke-width="{width}" stroke-linecap="round" opacity="0">'
+                f'{animate("y2", yh, cycle)}{animate("y1", yt, cycle)}'
+                f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
+        els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="4.6" fill="{t["bolt"]}" opacity="0">'
+                   f'{animate("cy", yh, cycle)}{animate("opacity", on_off, cycle)}</circle>')
         els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
                    f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
@@ -359,24 +357,26 @@ def build(theme_name, at=None):
                    f'font-family="{hud_font}" font-size="16" font-weight="700" '
                    f'letter-spacing="1.6">{done:05d}</text>')
     for k, (t0, c, r) in enumerate([] if at is not None else shots):
+        # the score is a column of numbers parked above the card, and each one
+        # is dropped onto the score line only while its own shot is the latest.
+        # It moves by y, like the bolt, so it uses the mechanism that renders.
+        sy = h - 12
         start = 0.0 if k == 0 else t0 + FLIGHT
         last = k == len(shots) - 1
         end = cycle if last else shots[k + 1][0] + FLIGHT
-        sa = max(start / cycle, 0.0) * 100
-        ea = min(end / cycle, 1.0) * 100
         if k == 0:
-            frames = f'0%{{opacity:1}}{max(ea - 0.03, 0.0):.3f}%{{opacity:1}}{ea:.3f}%{{opacity:0}}100%{{opacity:0}}'
+            pairs = [(0, f"{sy:.0f}"), (end - 0.01, f"{sy:.0f}"),
+                     (end, "-60"), (cycle, "-60")]
         elif last:
-            frames = f'0%{{opacity:0}}{max(sa - 0.03, 0.0):.3f}%{{opacity:0}}{sa:.3f}%{{opacity:1}}100%{{opacity:1}}'
+            pairs = [(0, "-60"), (start - 0.01, "-60"), (start, f"{sy:.0f}"),
+                     (cycle, f"{sy:.0f}")]
         else:
-            frames = (f'0%{{opacity:0}}{max(sa - 0.03, 0.0):.3f}%{{opacity:0}}{sa:.3f}%{{opacity:1}}'
-                      f'{max(ea - 0.03, sa):.3f}%{{opacity:1}}{ea:.3f}%{{opacity:0}}100%{{opacity:0}}')
-        score_kf.append(f'@keyframes sc{k}{{{frames}}}')
+            pairs = [(0, "-60"), (start - 0.01, "-60"), (start, f"{sy:.0f}"),
+                     (end - 0.01, f"{sy:.0f}"), (end, "-60"), (cycle, "-60")]
         els.append(
-            f'<text x="92" y="{h-12:.0f}" fill="{t["hud"]}" opacity="0" '
+            f'<text x="92" y="-60" fill="{t["hud"]}" '
             f'font-family="{hud_font}" font-size="16" font-weight="700" '
-            f'letter-spacing="1.6" '
-            f'style="animation:sc{k} {cycle:.2f}s linear infinite">'
+            f'letter-spacing="1.6">{animate("y", pairs, cycle)}'
             f'{k+1:05d}</text>')
     caret_x = 92 + 5 * 11 + 4
     blink = ('' if at is not None else
