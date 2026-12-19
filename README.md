@@ -93,7 +93,7 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
   <img width="880" alt="Contributions week by week" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/activity-light.svg" />
 </picture>
 
-<img width="800" alt="A ship shooting the letters of my name out of a blue contribution grid" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter.gif" />
+<img width="100%" alt="A ship shooting the letters of my name out of a blue grid" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/game-loop.gif" />
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=ahmdelsayed&label=PROFILE+VIEWS&style=for-the-badge&color=2F6FD0&labelColor=0B0F14" alt="Profile views" />
@@ -149,10 +149,7 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
    7. Activity chart  drawn by scripts/render_activity.py. The curve is your real
                       weekly counts from data/contributions.json. Colours are in
                       THEMES at the top of that script.
-   8. The game        output/shooter.gif, a 2.6s loop rendered from the same
-                      drawing code in scripts/render_shooter.py: dark strip,
-                      bright letters, one bolt per shot, the name never erodes.
-                      The script still writes the two SVGs beside it. CYCLE
+   8. The game        drawn by scripts/render_shooter.py. Same data file. CYCLE
                       is the seconds per patrol, SHOTS the shots per patrol,
                       BAND the space under the grid the ship flies in,
                       SHIP_SCALE how big the ship is, and THEMES holds bg, edge,
