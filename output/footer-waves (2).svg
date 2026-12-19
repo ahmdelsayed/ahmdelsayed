@@ -1,0 +1,24 @@
+<svg width="880" height="130" viewBox="0 0 880 130" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130">
+      <stop offset="0%" stop-color="#123A66"/>
+      <stop offset="100%" stop-color="#0B0F14"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="130" fill="url(#bg)"/>
+  <path d="M0 0 L 0 34.0 C 167.2 43.0 360.8 7.0 440.0 16.0 C 501.6 25.0 712.8 21.0 880.0 30.0 L 880 0 Z" fill="#5B9DFF" opacity="0.10">
+    <animate attributeName="d" dur="22s" repeatCount="indefinite"
+      keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+      begin="-14.7s" values="M0 0 L 0 34.0 C 167.2 43.0 360.8 7.0 440.0 16.0 C 501.6 25.0 712.8 21.0 880.0 30.0 L 880 0 Z;M0 0 L 0 18.0 C 167.2 27.0 360.8 35.0 440.0 44.0 C 501.6 53.0 712.8 3.0 880.0 12.0 L 880 0 Z;M0 0 L 0 34.0 C 167.2 43.0 360.8 7.0 440.0 16.0 C 501.6 25.0 712.8 21.0 880.0 30.0 L 880 0 Z"/>
+  </path>
+  <path d="M0 0 L 0 18.0 C 167.2 30.0 360.8 -12.0 440.0 0.0 C 501.6 12.0 712.8 2.0 880.0 14.0 L 880 0 Z" fill="#5B9DFF" opacity="0.18">
+    <animate attributeName="d" dur="22s" repeatCount="indefinite"
+      keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+      begin="-7.3s" values="M0 0 L 0 18.0 C 167.2 30.0 360.8 -12.0 440.0 0.0 C 501.6 12.0 712.8 2.0 880.0 14.0 L 880 0 Z;M0 0 L 0 2.0 C 167.2 14.0 360.8 16.0 440.0 28.0 C 501.6 40.0 712.8 -16.0 880.0 -4.0 L 880 0 Z;M0 0 L 0 18.0 C 167.2 30.0 360.8 -12.0 440.0 0.0 C 501.6 12.0 712.8 2.0 880.0 14.0 L 880 0 Z"/>
+  </path>
+  <path d="M0 0 L 0 4.0 C 167.2 19.0 360.8 -29.0 440.0 -14.0 C 501.6 1.0 712.8 -15.0 880.0 0.0 L 880 0 Z" fill="#79BAFF" opacity="0.26">
+    <animate attributeName="d" dur="22s" repeatCount="indefinite"
+      keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+      begin="0s" values="M0 0 L 0 4.0 C 167.2 19.0 360.8 -29.0 440.0 -14.0 C 501.6 1.0 712.8 -15.0 880.0 0.0 L 880 0 Z;M0 0 L 0 -12.0 C 167.2 3.0 360.8 -1.0 440.0 14.0 C 501.6 29.0 712.8 -35.0 880.0 -20.0 L 880 0 Z;M0 0 L 0 4.0 C 167.2 19.0 360.8 -29.0 440.0 -14.0 C 501.6 1.0 712.8 -15.0 880.0 0.0 L 880 0 Z"/>
+  </path>
+</svg>
