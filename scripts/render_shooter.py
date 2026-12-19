@@ -52,6 +52,7 @@ GLYPHS = {
     "S": ["###", "#..", "###", "..#", "###"],
     "Y": ["#.#", "#.#", ".#.", ".#.", ".#."],
 }
+LETTER_GAP = 2      # blank columns between letters, so AHMED spans the grid
 LINES = (("AHMED", 3),)
 
 
@@ -59,14 +60,14 @@ def name_cells():
     """The grid cells that spell the name, as {(col, row): 1}."""
     lit = {}
     for text, row0 in LINES:
-        width = len(text) * 3 + (len(text) - 1)
+        width = len(text) * 3 + (len(text) - 1) * LETTER_GAP
         x = (COLS - width) // 2
         for ch in text:
             for ry, row in enumerate(GLYPHS[ch]):
                 for rx, mark in enumerate(row):
                     if mark == "#":
                         lit[(x + rx, row0 + ry)] = 1
-            x += 4
+            x += 3 + LETTER_GAP
     return lit
 
 
@@ -94,7 +95,7 @@ def schedule(lit, geom):
             t += 0.16
         else:
             dc = abs(c - prev)
-            t += 0.30 + (0.09 * min(dc, 4) if dc else 0.0)
+            t += 0.29 + (0.09 * min(dc, 4) if dc else 0.0)
         times.append(t)
         prev = c
     cycle = t + FLIGHT + 0.9 + TAIL
