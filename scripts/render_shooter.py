@@ -27,20 +27,20 @@ SHIP_SCALE = 1.7      # the sprite is drawn about 40px wide, then scaled up
 NOSE = 21 * SHIP_SCALE  # nose offset above the sprite centre
 LEAD = 1.0            # the name draws itself in before the first shot
 TAIL = 1.7            # hold with the name gone, then the loop starts over
-FLIGHT = 0.24         # bolt travel time from nose to cell
+FLIGHT = 0.50         # bolt travel time from nose to cell
 STARS = 80
 
 THEMES = {
     "dark": dict(bg="#0B0F14", edge="#1E2630",
                  levels=["#12202E", "#17395C", "#22619F", "#3B8AE8", "#93CCFF"],
                  hull="#2E7BE0", nose="#9CC6FF", cockpit="#EAF4FF",
-                 bolt="#DCEBFF", glow="#4E9BFF", hud="#7FB6FF",
-                 flash="#EAF4FF"),
+                 bolt="#FFFFFF", halo="#5B9DFF", glow="#4E9BFF", hud="#7FB6FF",
+                 flash="#EAF4FF", nameedge="#EAF4FF"),
     "light": dict(bg="#ffffff", edge="#9FB0C4",
                   levels=["#E9F0F8", "#CFE1F4", "#9CC1E9", "#3E7CC9", "#1B4F9C"],
                   hull="#1F5BB8", nose="#3C7FE0", cockpit="#0A2C57",
-                  bolt="#0E3E7E", glow="#2f6fd0", hud="#1F5BB8",
-                  flash="#5B9DFF"),
+                  bolt="#FFFFFF", halo="#0B2F66", glow="#2f6fd0", hud="#1F5BB8",
+                  flash="#5B9DFF", nameedge="#FFFFFF"),
 }
 
 # five-row block letters, three columns wide
@@ -97,7 +97,7 @@ def schedule(lit, geom):
             t += 0.16
         else:
             dc = abs(c - prev)
-            t += 0.29 + (0.09 * min(dc, 4) if dc else 0.0)
+            t += 0.28 + (0.09 * min(dc, 4) if dc else 0.0)
         times.append(t)
         prev = c
     cycle = t + FLIGHT + 0.9 + TAIL
@@ -182,6 +182,36 @@ def build(theme_name, at=None):
         els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r:.2f}" fill="{t["hud"]}" '
                    f'opacity="{base:.2f}">{tw}</circle>')
 
+    # classic arcade sparkle field in the band the ship flies through: a few
+    # small dots and three four-point stars, kept sparse so it never reads busy
+    band_top = gy + grid_h
+    band_h = h - band_top - 14
+    SPARK = [(0.07, 0.32, 1.6), (0.14, 0.74, 1.1), (0.23, 0.18, 1.3),
+             (0.31, 0.62, 1.0), (0.42, 0.28, 1.4), (0.55, 0.70, 1.1),
+             (0.63, 0.24, 1.2), (0.72, 0.58, 1.5), (0.81, 0.30, 1.0),
+             (0.88, 0.68, 1.3), (0.94, 0.22, 1.1), (0.97, 0.55, 1.4)]
+    for i, (fx, fy, r) in enumerate(SPARK):
+        px, py = fx * W, band_top + fy * band_h
+        ph = (i % 6) / 6.0 * cycle
+        tw = "" if at is not None else (
+            f'<animate attributeName="opacity" dur="{cycle:.2f}s" repeatCount="indefinite" '
+            f'keyTimes="0;{(ph + 0.9) / cycle:.4f};{(ph + 2.2) / cycle:.4f};1" '
+            f'values="0.22;0.7;0.22;0.22"/>')
+        els.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.2f}" fill="{t["hud"]}" '
+                   f'opacity="0.22">{tw}</circle>')
+    for i, (fx, fy, sz) in enumerate(((0.18, 0.5, 6.5), (0.5, 0.36, 5.0), (0.79, 0.55, 7.0))):
+        px, py = fx * W, band_top + fy * band_h
+        d = (f'M0,{-sz:.1f} L{sz*0.26:.1f},{-sz*0.26:.1f} L{sz:.1f},0 '
+             f'L{sz*0.26:.1f},{sz*0.26:.1f} L0,{sz:.1f} L{-sz*0.26:.1f},{sz*0.26:.1f} '
+             f'L{-sz:.1f},0 L{-sz*0.26:.1f},{-sz*0.26:.1f} Z')
+        ph = (i / 3.0) * cycle
+        tw = "" if at is not None else (
+            f'<animate attributeName="opacity" dur="{cycle:.2f}s" repeatCount="indefinite" '
+            f'keyTimes="0;{(ph + 1.1) / cycle:.4f};{(ph + 2.6) / cycle:.4f};1" '
+            f'values="0.30;0.85;0.30;0.30"/>')
+        els.append(f'<path d="{d}" transform="translate({px:.1f},{py:.1f})" '
+                   f'fill="{t["hud"]}" opacity="0.30">{tw}</path>')
+
     # the grid: dim base everywhere, the name in the bright levels
     for c in range(COLS):
         for r in range(ROWS):
@@ -191,23 +221,27 @@ def build(theme_name, at=None):
             if (c, r) not in lit:
                 els.append(f'<rect {box} fill="{t["levels"][base_level(c, r)]}"/>')
                 continue
-            bright = t["levels"][3]
+            bright = t["levels"][4]
+            edge = (f'stroke="{t["nameedge"]}" stroke-width="1.2" stroke-opacity="0.55"')
+            shine = (f'<rect x="{x + 2.4:.2f}" y="{y + 2.2:.2f}" width="{cell - 4.8:.2f}" '
+                     f'height="{cell * 0.2:.2f}" rx="{cell * 0.1:.2f}" fill="{t["nameedge"]}" '
+                     f'opacity="0.5"/>')
             draw = LEAD * 0.5 + 0.018 * c
             td = hit[(c, r)]
             els.append(f'<rect {box} fill="{t["levels"][0]}"/>')
             if at is None:
                 pairs = [(0, 0), (draw, 0), (draw + 0.10, 1), (td, 1),
                          (td + 0.12, 0), (cycle, 0)]
-                els.append(f'<rect {box} fill="{bright}" opacity="0">'
-                           f'{animate("opacity", pairs, cycle)}</rect>')
+                els.append(f'<g opacity="0">{animate("opacity", pairs, cycle)}'
+                           f'<rect {box} fill="{bright}" {edge}/>{shine}</g>')
             elif draw + 0.10 <= at < td:
-                els.append(f'<rect {box} fill="{bright}"/>')
+                els.append(f'<rect {box} fill="{bright}" {edge}/>{shine}')
 
     # every bolt leaves the nose and lands on the cell it was aimed at. The
     # path is drawn in STEPS positions rather than two, so the eye follows it
     # the whole way instead of seeing a dot appear at the target.
-    STEPS = 16
-    TAIL = 34.0
+    STEPS = 24
+    TAIL = 78.0         # how far the trail hangs behind the head
 
     def travel(t0, start_y, end_y):
         keys = [(0, f"{start_y:.1f}"), (t0, f"{start_y:.1f}")]
@@ -225,21 +259,28 @@ def build(theme_name, at=None):
                 f = min(max((at - t0) / FLIGHT, 0.0), 1.0)
                 y2 = sy + (ty - sy) * f
                 els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
-                           f'stroke="{t["bolt"]}" stroke-width="7.5" stroke-linecap="round" '
-                           f'opacity="0.18"/>')
+                           f'stroke="{t["halo"]}" stroke-width="16" stroke-linecap="round" '
+                           f'opacity="0.22"/>')
                 els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
-                           f'stroke="{t["bolt"]}" stroke-width="2.8" stroke-linecap="round"/>')
-                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="4.2" fill="{t["bolt"]}"/>')
+                           f'stroke="{t["halo"]}" stroke-width="9" stroke-linecap="round" '
+                           f'opacity="0.72"/>')
+                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
+                           f'stroke="{t["bolt"]}" stroke-width="4.6" stroke-linecap="round"/>')
+                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="8" fill="{t["halo"]}" opacity="0.8"/>')
+                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="4.6" fill="{t["bolt"]}"/>')
             continue
         on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
                   (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
-        for width, op in ((9.0, 0.18), (3.2, 1)):
+        for width, op, col in ((16.0, 0.22, t["halo"]), (9.0, 0.72, t["halo"]), (4.6, 1.0, t["bolt"])):
             els.append(
                 f'<line x1="{sx:.1f}" y1="{sy+TAIL:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
-                f'stroke="{t["bolt"]}" stroke-width="{width}" stroke-linecap="round" opacity="0">'
+                f'stroke="{col}" stroke-width="{width}" stroke-linecap="round" opacity="0">'
                 f'{animate("y2", travel(t0, sy, ty), cycle)}'
                 f'{animate("y1", travel(t0, sy + TAIL, ty + TAIL), cycle)}'
                 f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
+        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="7" fill="{t["halo"]}" opacity="0">'
+                   f'{animate("cy", travel(t0, sy, ty), cycle)}'
+                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,0.7),(t0+FLIGHT,0.7),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</circle>')
         els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("cy", travel(t0, sy, ty), cycle)}'
                    f'{animate("opacity", on_off, cycle)}</circle>')
@@ -287,20 +328,29 @@ def build(theme_name, at=None):
 
     # score, bottom left: one tick per cell shot out
     total = len(shots)
+    hud_font = "\'Courier New\', monospace"
+    els.append(f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0.6" '
+               f'font-family="{hud_font}" font-size="12" font-weight="700" '
+               f'letter-spacing="2.4">SCORE</text>')
     if at is not None:
         done = sum(1 for t0, c, r in shots if t0 + FLIGHT <= at)
-        els.append(f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0.55" '
-                   f'font-family="\'Courier New\', monospace" font-size="12.5" '
-                   f'font-weight="700" letter-spacing="1.2">SCORE {done:05d}</text>')
+        els.append(f'<text x="92" y="{h-12:.0f}" fill="{t["hud"]}" '
+                   f'font-family="{hud_font}" font-size="16" font-weight="700" '
+                   f'letter-spacing="1.6">{done:05d}</text>')
     for k, (t0, c, r) in enumerate([] if at is not None else shots):
         start = 0.0 if k == 0 else t0 + FLIGHT + 0.02
         end = cycle if k == len(shots) - 1 else shots[k + 1][0] + FLIGHT - 0.02
         els.append(
-            f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0" '
-            f'font-family="\'Courier New\', monospace" font-size="12.5" font-weight="700" '
-            f'letter-spacing="1.2">'
-            f'{animate("opacity", [(0,0),(start,0.55),(end,0.55),(min(end+0.02,cycle),0),(cycle,0)], cycle)}'
-            f'SCORE {k+1:05d}</text>')
+            f'<text x="92" y="{h-12:.0f}" fill="{t["hud"]}" opacity="0" '
+            f'font-family="{hud_font}" font-size="16" font-weight="700" '
+            f'letter-spacing="1.6">'
+            f'{animate("opacity", [(0,0),(start,1),(end,1),(min(end+0.02,cycle),0),(cycle,0)], cycle)}'
+            f'{k+1:05d}</text>')
+    caret_x = 92 + 5 * 11 + 4
+    blink = ('' if at is not None else
+             f' style="animation:blink 1.1s steps(1) infinite"')
+    els.append(f'<rect x="{caret_x}" y="{h-22:.0f}" width="8" height="2.6" '
+               f'fill="{t["hud"]}" opacity="0.9"{blink}/>')
 
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" '
             f'viewBox="0 0 {W} {h:.0f}" role="img" '
@@ -340,7 +390,8 @@ def build(theme_name, at=None):
         head += (f'<style>@keyframes patrol{{{pk}}}'
                  f'@keyframes bank{{{bk}}}'
                  f'@keyframes recoil{{{rk}}}'
-                 f'@keyframes prog{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}</style>')
+                 f'@keyframes prog{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}'
+                 f'@keyframes blink{{0%,55%{{opacity:0.9}}56%,100%{{opacity:0}}}}</style>')
         ship = (f'<g style="animation:patrol {cycle:.2f}s linear infinite">'
                 f'<g style="transform-box:fill-box;transform-origin:center;'
                 f'animation:bank {cycle:.2f}s linear infinite">'
