@@ -22,18 +22,19 @@ COLS, ROWS = 53, 7
 GAP = 3.0
 PAD = 14.0
 TOP = 14.0
-BAND = 80.0          # the empty space under the grid that the ship patrols
+BAND = 112.0         # the empty space under the grid that the ship patrols
+SHIP_SCALE = 1.75    # the sprite is drawn about 40px wide, then scaled up
 CYCLE = 6.0
 SHOTS = 14
 STARS = 90
 
 THEMES = {
     "dark": dict(bg="#0B0F14", edge="#1E2630",
-                 ramp=["#1D2733", "#22456E", "#2F5E9E", "#4485D6", "#5B9DFF"],
-                 hull="#5b9dff", nose="#A8CBFF", cockpit="#F2F8FF",
-                 bolt="#EAF3FF", glow="#5b9dff", hit="#ffffff", hud="#5b9dff"),
+                 ramp=["#16375E", "#1D5AA6", "#2B7BD9", "#4194F7", "#79BAFF"],
+                 hull="#2E7BE0", nose="#9CC6FF", cockpit="#EAF4FF",
+                 bolt="#DCEBFF", glow="#4E9BFF", hit="#ffffff", hud="#7FB6FF"),
     "light": dict(bg="#ffffff", edge="#9FB0C4",
-                  ramp=["#D5DCE6", "#A9C3E8", "#6E9BDD", "#2F6FD0", "#123E7A"],
+                  ramp=["#9DBBE0", "#6E9BDD", "#3B76C8", "#1E56A8", "#0E2E63"],
                   hull="#1F5BB8", nose="#3C7FE0", cockpit="#0A2C57",
                   bolt="#0E3E7E", glow="#2f6fd0", hit="#06213F", hud="#1F5BB8"),
 }
@@ -120,16 +121,24 @@ def grid(days):
 
 
 def ship_sprite(t, scale=1.0):
-    """A small winged fighter, nose pointing up, centred on (0,0)."""
+    """A heavy winged fighter, nose pointing up, centred on (0,0)."""
     return (
         f'<g transform="scale({scale})">'
-        f'<ellipse cx="0" cy="4" rx="13" ry="15" fill="url(#halo)"/>'
-        f'<path d="M0,-4 L-14,8 L-10,11 L0,5 L10,11 L14,8 Z" fill="{t["hull"]}"/>'
-        f'<path d="M0,-15 L5,1 L0,8 L-5,1 Z" fill="{t["nose"]}"/>'
-        f'<circle cx="0" cy="-3" r="2.3" fill="{t["cockpit"]}"/>'
-        f'<path d="M-3,8 L0,19 L3,8 Z" fill="{t["glow"]}" opacity="0.85">'
+        f'<ellipse cx="0" cy="2" rx="22" ry="24" fill="url(#halo)"/>'
+        # swept wings
+        f'<path d="M0,-8 L-21,9 L-15,15 L-3,8 L3,8 L15,15 L21,9 Z" fill="{t["hull"]}"/>'
+        # wing edge highlight so the hull reads as a solid shape
+        f'<path d="M-21,9 L-15,15 L-3,8 L0,8 L3,8 L15,15 L21,9 L14,6 L-14,6 Z" '
+        f'fill="{t["nose"]}" opacity="0.35"/>'
+        # fuselage and nose
+        f'<path d="M0,-21 L7,2 L5,10 L-5,10 L-7,2 Z" fill="{t["nose"]}"/>'
+        f'<path d="M0,-21 L3,2 L0,10 L-3,2 Z" fill="{t["cockpit"]}" opacity="0.55"/>'
+        f'<circle cx="0" cy="-4" r="3.1" fill="{t["cockpit"]}"/>'
+        # engine block and flame
+        f'<rect x="-6" y="8" width="12" height="5" rx="2" fill="{t["hull"]}"/>'
+        f'<path d="M-4,13 L0,27 L4,13 Z" fill="{t["glow"]}" opacity="0.9">'
         f'<animate attributeName="opacity" dur="0.42s" repeatCount="indefinite" '
-        f'values="0.85;0.25;0.85"/></path>'
+        f'values="0.9;0.3;0.9"/></path>'
         f'</g>')
 
 
@@ -143,7 +152,7 @@ def build(theme_name, at=None):
     gx = (W - grid_w) / 2
     gy = TOP
     h = gy + grid_h + BAND
-    ship_y = gy + grid_h + 40
+    ship_y = gy + grid_h + 52
     els = []
 
     def cx(c):
@@ -188,17 +197,22 @@ def build(theme_name, at=None):
     for k, t0, c, r in shots:
         death.setdefault((c, r), t0 + 0.24)
 
-    # the calendar itself: this is what the ship shoots at
-    for (c, r), d in sorted(cells.items()):
-        attrs = dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
-                     width=f"{cell:.2f}", height=f"{cell:.2f}",
-                     rx=f"{cell*0.22:.2f}", fill=t["ramp"][min(d["level"], 4)])
-        td = death.get((c, r))
-        if td is None:
-            els.append(El("rect", attrs))
-        else:
-            els.append(El("rect", attrs,
-                          [("opacity", [(0, 1), (td - 0.01, 1), (td + 0.01, 0), (CYCLE, 0)])]))
+    # the calendar itself: this is what the ship shoots at. Every cell of the
+    # 53x7 grid is drawn as a brick so the wall is always full and dense; the
+    # real contribution level only decides how bright the brick is.
+    for c in range(COLS):
+        for r in range(ROWS):
+            d = cells.get((c, r))
+            level = min(d["level"], 4) if d else 0
+            attrs = dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
+                         width=f"{cell:.2f}", height=f"{cell:.2f}",
+                         rx=f"{cell*0.22:.2f}", fill=t["ramp"][level])
+            td = death.get((c, r))
+            if td is None:
+                els.append(El("rect", attrs))
+            else:
+                els.append(El("rect", attrs,
+                              [("opacity", [(0, 1), (td - 0.01, 1), (td + 0.01, 0), (CYCLE, 0)])]))
 
     x0, x1 = gx + 26, gx + grid_w - 26
     ship_keys = [(0, f"{x0:.1f},{ship_y:.1f}"), (CYCLE / 2, f"{x1:.1f},{ship_y:.1f}"),
@@ -210,14 +224,14 @@ def build(theme_name, at=None):
 
     for k, t0, c, r in shots:
         sx = ship_x(t0)
-        nose = ship_y - 16
+        nose = ship_y - 21 * SHIP_SCALE
         tx, ty = cx(c), cy(r)
         # muzzle flash
-        els.append(El("circle", dict(cx=f"{sx:.1f}", cy=f"{nose:.1f}", r=3.4,
+        els.append(El("circle", dict(cx=f"{sx:.1f}", cy=f"{nose:.1f}", r=4.6,
                                      fill=t["bolt"], opacity=0),
                       [("opacity", [(0, 0), (t0, 0), (t0 + 0.03, 0.95), (t0 + 0.12, 0)])]))
         # the bolt: a faint wide trail plus a bright core, travelling upward
-        length = 15.0
+        length = 20.0
         for width, op in ((8, 0.20), (3.0, 1)):
             els.append(El("line", dict(x1=f"{sx:.1f}", y1=f"{nose + length:.1f}", x2=f"{sx:.1f}",
                                        y2=f"{nose:.1f}", stroke=t["bolt"],
@@ -233,7 +247,7 @@ def build(theme_name, at=None):
         # the impact: a bright burst that blooms and dies in a quarter second
         els.append(El("circle", dict(cx=f"{tx:.1f}", cy=f"{ty:.1f}", r=2.0, fill=t["hit"],
                                      opacity=0, style="filter:blur(0.4px)"),
-                      [("r", [(0, 2.0), (t0 + 0.24, 2.0), (t0 + 0.40, 11)]),
+                      [("r", [(0, 2.0), (t0 + 0.24, 2.0), (t0 + 0.40, 13)]),
                        ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.27, 0.95),
                                     (t0 + 0.44, 0)])]))
         # the hit: white flash on the cell, a ring, four sparks
@@ -243,7 +257,7 @@ def build(theme_name, at=None):
                       [("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.27, 1), (t0 + 0.75, 0)])]))
         els.append(El("circle", dict(cx=f"{tx:.1f}", cy=f"{ty:.1f}", r=1.5, fill="none",
                                      stroke=t["hit"], opacity=0, **{"stroke-width": 1.4}),
-                      [("r", [(0, 1.5), (t0 + 0.24, 1.5), (t0 + 0.72, 13)]),
+                      [("r", [(0, 1.5), (t0 + 0.24, 1.5), (t0 + 0.72, 16)]),
                        ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.28, 0.85), (t0 + 0.72, 0)])]))
         els.append(El("rect", dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
                                    width=f"{cell:.2f}", height=f"{cell:.2f}",
@@ -255,13 +269,13 @@ def build(theme_name, at=None):
         # the brick itself breaks apart: six shards fly out and fade
         for i, (dx, dy, rot) in enumerate([(9, -11, 40), (-9, -12, -35), (12, 6, 25),
                                            (-11, 7, -30), (5, -14, 15), (-6, 12, -20)]):
-            els.append(El("rect", dict(x=f"{tx - 2.3:.1f}", y=f"{ty - 2.3:.1f}",
-                                       width="4.6", height="4.6", rx="1.1",
+            els.append(El("rect", dict(x=f"{tx - 3.0:.1f}", y=f"{ty - 3.0:.1f}",
+                                       width="6.0", height="6.0", rx="1.4",
                                        fill=t["ramp"][min(level + 1, 4)], opacity=0),
-                          [("x", [(0, f"{tx - 2.3:.1f}"), (t0 + 0.24, f"{tx - 2.3:.1f}"),
-                                  (t0 + 0.78, f"{tx - 2.3 + dx:.1f}")]),
-                           ("y", [(0, f"{ty - 2.3:.1f}"), (t0 + 0.24, f"{ty - 2.3:.1f}"),
-                                  (t0 + 0.78, f"{ty - 2.3 + dy:.1f}")]),
+                          [("x", [(0, f"{tx - 3.0:.1f}"), (t0 + 0.24, f"{tx - 3.0:.1f}"),
+                                  (t0 + 0.78, f"{tx - 3.0 + dx:.1f}")]),
+                           ("y", [(0, f"{ty - 3.0:.1f}"), (t0 + 0.24, f"{ty - 3.0:.1f}"),
+                                  (t0 + 0.78, f"{ty - 3.0 + dy:.1f}")]),
                            ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.26, 1),
                                         (t0 + 0.78, 0)])]))
         for dx, dy in [(11, -10), (-10, -12), (14, 5), (-13, 4)]:
@@ -307,10 +321,10 @@ def build(theme_name, at=None):
             f'0%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}'
             f'50%{{transform:translate({x1:.1f}px,{ship_y:.1f}px)}}'
             f'100%{{transform:translate({x0:.1f}px,{ship_y:.1f}px)}}}}</style>')
-        ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, 1.5)}</g>'
+        ship = f'<g style="animation:patrol {CYCLE}s linear infinite">{ship_sprite(t, SHIP_SCALE)}</g>'
     else:
         ship = (f'<g transform="translate({ship_x(at):.1f},{ship_y:.1f})">'
-                f'{ship_sprite(t, 1.5)}</g>')
+                f'{ship_sprite(t, SHIP_SCALE)}</g>')
     return "".join(head) + body + hud.render(at) + ship + "</svg>", W, h
 
 
