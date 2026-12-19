@@ -52,12 +52,22 @@
 ```yaml
 name:       Ahmed Elsayed
 located_in: Egypt
-focus:      web apps and APIs
+focus:      automation and web apps
+languages:  [Python, JavaScript, Java,
+             C++, SQL, HTML, CSS]
+frameworks: [React, FastAPI, Flask,
+             Tailwind, Vite,
+             Streamlit, Tkinter,
+             Java Swing]
+databases:  [PostgreSQL, Neon,
+             SQL Server, SQLite]
 hosting:    [Railway, Vercel]
-data:       [Neon Postgres]
-tools:      [n8n, Groq, Tkinter,
-             OpenGL, SQL Server,
+services:   [Groq, n8n, OCR.space,
+             Face++, Google Sheets]
+tools:      [Docker, Git, GitHub,
+             VS Code, Visual Studio,
              Cisco Packet Tracer]
+graphics:   [OpenGL]
 ```
 
 <h3>Current focus</h3>
