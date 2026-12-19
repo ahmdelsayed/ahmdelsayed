@@ -8,11 +8,11 @@
 <img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F14,55:123E7A,100:2F6FD0&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
 
 <p align="center">
-  <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a>
-  <a href="https://discord.com/users/726111663362670613"><img src="https://img.shields.io/badge/Discord-chat-0B2F66?style=for-the-badge&logo=discord&logoColor=5B9DFF&labelColor=0B0F14" alt="Discord" /></a>
-  <a href="https://www.linkedin.com/in/ahmdelsayed"><img src="https://img.shields.io/badge/LinkedIn-ahmdelsayed-0B2F66?style=for-the-badge&logo=linkedin&logoColor=5B9DFF&labelColor=0B0F14" alt="LinkedIn" /></a><!--
+  <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF" alt="GitHub" /></a>
+  <a href="https://discord.com/users/726111663362670613"><img src="https://img.shields.io/badge/Discord-0B2F66?style=for-the-badge&logo=discord&logoColor=5B9DFF" alt="Discord" /></a>
+  <a href="https://www.linkedin.com/in/ahmdelsayed"><img src="https://img.shields.io/badge/LinkedIn-0B2F66?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzVCOURGRiI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyNSAweiIvPjwvc3ZnPg%3D%3D" alt="LinkedIn" /></a><!--
   EMAIL SLOT - one line, paste it here when the address is settled:
-  <a href="mailto:ADDRESS"><img src="https://img.shields.io/badge/Email-ADDRESS-0B2F66?style=for-the-badge&logo=gmail&logoColor=5B9DFF&labelColor=0B0F14" alt="Email" /></a>
+  <a href="mailto:ADDRESS"><img src="https://img.shields.io/badge/Email-0B2F66?style=for-the-badge&logo=gmail&logoColor=5B9DFF" alt="Email" /></a>
 -->
 </p>
 
@@ -73,17 +73,12 @@
 ```yaml
 name:        Ahmed Elsayed
 located_in:  Egypt
-focus:       web apps, APIs and automation
-languages:   [Python, JavaScript, Java, C++,
-              SQL, HTML, CSS]
-frameworks:  [React, FastAPI, Flask, Tailwind,
-              Vite]
-databases:   [PostgreSQL, Neon Postgres,
-              SQLite, SQL Server]
-hosting:     [Railway, Vercel]
-tools:       [Docker, Git, GitHub, VS Code,
-              Visual Studio, n8n, Groq, Tkinter,
-              OpenGL, Cisco Packet Tracer]
+focus:       web apps, APIs and the automation between them
+languages:   [Python, JavaScript, Java, C++, SQL, HTML, CSS]
+frameworks:  [React, FastAPI, Flask, Tailwind, Vite]
+databases:   [PostgreSQL, SQLite, SQL Server]
+tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
+             [Tkinter, OpenGL, Cisco Packet Tracer]
 ```
 
 </td>
@@ -158,12 +153,13 @@ tools:       [Docker, Git, GitHub, VS Code,
                       letter-spacing and the rules above and below.
    3. The line under  the <sub> sentence under the name. Type anything.
    4. Socials         the buttons under the banner are shields.io for-the-badge
-                      images inside <a href="LINK">. GitHub, LinkedIn and Discord
-                      are live; the Discord one links to his profile by user ID.
-                      The email button is still in the comment below them.
-                      The LinkedIn and Gmail buttons are sitting in the comments
-                      right next to the GitHub one: uncomment the line and fill
-                      in the URL or the mailto: address.
+                      images inside <a href="LINK">: the platform logo plus its
+                      name and nothing else, all in 0B2F66 with a 5B9DFF logo.
+                      GitHub and Discord take logo=github / logo=discord;
+                      LinkedIn is no longer in the icon set, so its mark is
+                      pasted into the URL as a small base64 SVG. To add a
+                      platform, copy one line, change the name and the logo, and
+                      point the href at it.
    5. The badges      this is the only part of the page that does not update
                       itself. Each badge is one <td> with three parts:
                       icons?i=NAME, the label inside <sub><b>...</b></sub>, and
