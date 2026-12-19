@@ -247,14 +247,15 @@ def build(theme_name, at=None):
     if at is not None:
         done = sum(1 for t0, c, r in shots if t0 + FLIGHT <= at)
         els.append(f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0.55" '
-                   f'font-family="\'Courier New\', monospace" font-size="11" '
-                   f'letter-spacing="1.6">SCORE {done:05d}</text>')
+                   f'font-family="\'Courier New\', monospace" font-size="12.5" '
+                   f'font-weight="700" letter-spacing="1.2">SCORE {done:05d}</text>')
     for k, (t0, c, r) in enumerate([] if at is not None else shots):
         start = 0.0 if k == 0 else t0 + FLIGHT + 0.02
         end = cycle if k == len(shots) - 1 else shots[k + 1][0] + FLIGHT - 0.02
         els.append(
             f'<text x="22" y="{h-13:.0f}" fill="{t["hud"]}" opacity="0" '
-            f'font-family="\'Courier New\', monospace" font-size="11" letter-spacing="1.6">'
+            f'font-family="\'Courier New\', monospace" font-size="12.5" font-weight="700" '
+            f'letter-spacing="1.2">'
             f'{animate("opacity", [(0,0),(start,0.55),(end,0.55),(min(end+0.02,cycle),0),(cycle,0)], cycle)}'
             f'SCORE {k+1:05d}</text>')
 
