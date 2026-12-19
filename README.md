@@ -158,14 +158,15 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
                       drawn as a brick; the contribution level only picks the
                       shade, which is why the wall is always full.
    9. The bookends   output/banner-waves.svg and output/footer-waves.svg: a
-                      near-black band carrying two translucent waves, cyan to
-                      purple. They hang from the top edge in the banner and from
-                      the bottom edge in the footer, so the pair frames the page
-                      top and bottom. Each wave is a single path and only its
-                      shape is animated, over twenty seconds, with the second
-                      wave running half a cycle behind so the two drift against
-                      each other. The name and the line under it are plain text
-                      in the banner file; the footer carries no text.
+                      near-black band with three translucent ice-blue waves
+                      over it. The banner keeps its waves along the bottom edge
+                      and the footer along the top edge, so the glow on each one
+                      faces the page. Every layer is a single path and only its
+                      shape is animated: twenty-six seconds in the banner,
+                      twenty-two in the footer, the three started at different
+                      points in the loop so they drift against each other. The
+                      name and the line under it are plain text in the banner
+                      file; the footer carries no text.
   10. Quick info     a fenced yaml block: name, location, focus, hosting, data
                       and the tools that are not already icons above. Lines stay
                       under about 34 characters and long values continue under
