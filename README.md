@@ -71,8 +71,14 @@
 <h3>By language</h3>
 
 <p align="center">
-  <img width="250" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ahmdelsayed&theme=github_dark&bg_color=0B0F14&title_color=5B9DFF&text_color=E6EDF3&border_color=1E2630" alt="Top languages by repo" />
-  <img width="250" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ahmdelsayed&theme=github_dark&bg_color=0B0F14&title_color=5B9DFF&text_color=E6EDF3&border_color=1E2630" alt="Top languages by commit" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ahmdelsayed&theme=github_dark&bg_color=0B0F14&title_color=5B9DFF&text_color=E6EDF3&border_color=1E2630" />
+    <img width="250" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ahmdelsayed&theme=default&bg_color=FFFFFF&title_color=2F6FD0&text_color=1F2328&border_color=D8DEE6" alt="Top languages by repo" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ahmdelsayed&theme=github_dark&bg_color=0B0F14&title_color=5B9DFF&text_color=E6EDF3&border_color=1E2630" />
+    <img width="250" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ahmdelsayed&theme=default&bg_color=FFFFFF&title_color=2F6FD0&text_color=1F2328&border_color=D8DEE6" alt="Top languages by commit" />
+  </picture>
 </p>
 
 </td>
