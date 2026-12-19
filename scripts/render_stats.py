@@ -34,6 +34,45 @@ THEMES = {
 }
 
 
+# One mark per figure, so each number says what it means without the word doing
+# all the work. All of them are drawn here as plain paths in the page's blue:
+# nothing is loaded from an icon set, and no two are the same shape.
+ICONS = {
+    # a five point star, for stars earned
+    "star": lambda c: (f'<path d="M8 1.7l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.64'
+                       f'l-3.89 2.04.74-4.33L1.7 6.28l4.35-.63z" fill="{c}"/>'),
+    # a commit: a node on a line
+    "commit": lambda c: (f'<g stroke="{c}" stroke-width="1.7" stroke-linecap="round" fill="none">'
+                         f'<path d="M8 1.4v4.1M8 10.5v4.1"/>'
+                         f'<circle cx="8" cy="8" r="2.4" fill="{c}" stroke="none"/></g>'),
+    # a pull request: two nodes joined by a branch that turns into an arrow
+    "pull": lambda c: (f'<g stroke="{c}" stroke-width="1.7" stroke-linecap="round" '
+                       f'stroke-linejoin="round" fill="none">'
+                       f'<circle cx="3.6" cy="13" r="1.9"/>'
+                       f'<circle cx="12.4" cy="3" r="1.9"/>'
+                       f'<path d="M3.6 11.1V5.6a2.6 2.6 0 0 1 2.6-2.6h3.4"/>'
+                       f'<path d="M8.4 1.4l1.9 1.6-1.9 1.6"/>'
+                       f'<path d="M12.4 4.9V11"/></g>'),
+    # an issue: a ring with a dot in it
+    "issue": lambda c: (f'<circle cx="8" cy="8" r="5.6" fill="none" stroke="{c}" stroke-width="1.7"/>'
+                        f'<circle cx="8" cy="8" r="1.7" fill="{c}"/>'),
+    # a repository: a book with a spine
+    "repo": lambda c: (f'<g stroke="{c}" stroke-width="1.7" stroke-linejoin="round" fill="none">'
+                       f'<path d="M2.6 3.2h8.2a1.6 1.6 0 0 1 1.6 1.6v9.2H4.2a1.6 1.6 0 0 0-1.6 1.6z"/>'
+                       f'<path d="M2.6 12.2a1.6 1.6 0 0 1 1.6-1.6h8.2"/></g>'),
+    # a flame, for the streak running now
+    "flame": lambda c: (f'<path d="M8.4 1.4c.3 2.2 1.4 3.1 2.3 4.3 1 1.3 1.6 2.4 1.6 3.9a4.3 4.3 0 0 1-8.6 0'
+                        f'c0-1.2.4-2.2 1.2-3.3.4.8.9 1.3 1.5 1.6.2-1.7.6-3.4 2-6.5z" fill="{c}"/>'),
+    # a contribution grid, for the longest streak: a small heatmap of days
+    "grid": lambda c: (''.join(
+        f'<rect x="{1.4 + cx * 4.6:.1f}" y="{1.4 + cy * 4.6:.1f}" width="3.4" height="3.4" '
+        f'rx="0.8" fill="{c}" opacity="{o}"/>'
+        for (cx, cy), o in ((( 0, 0), 0.45), ((1, 0), 1), ((2, 0), 0.45),
+                            ((0, 1), 1), ((1, 1), 0.7), ((2, 1), 0.45),
+                            ((0, 2), 0.45), ((1, 2), 1), ((2, 2), 0.7)))),
+}
+
+
 def grade(total, stars, prs, contributed, longest):
     points = min(4, total // 100) + min(3, stars // 2) + min(2, prs // 5) \
         + min(2, contributed // 4) + (1 if longest >= 7 else 0)
@@ -65,13 +104,13 @@ def build(theme_name):
         (f"{longest:,}", "day longest streak"),
     ]
     rows = [
-        ("Total Stars Earned", f"{stars:,}"),
-        ("Total Commits", f"{total:,}"),
-        ("Total Pull Requests", f"{prs:,}"),
-        ("Total Issues Opened", f"{issues:,}"),
-        ("Contributed To", f"{contributed:,} repos"),
-        ("Current Streak", f"{current:,} days"),
-        ("Longest Streak", f"{longest:,} days"),
+        ("star", "Total Stars Earned", f"{stars:,}"),
+        ("commit", "Total Commits", f"{total:,}"),
+        ("pull", "Total Pull Requests", f"{prs:,}"),
+        ("issue", "Total Issues Opened", f"{issues:,}"),
+        ("repo", "Contributed To", f"{contributed:,} repos"),
+        ("flame", "Current Streak", f"{current:,} days"),
+        ("grid", "Longest Streak", f"{longest:,} days"),
     ]
     top = 96.0
     rh = 30.0
@@ -101,9 +140,10 @@ def build(theme_name):
            f'<line x1="{PAD}" y1="{top-22:.0f}" x2="{W-PAD}" y2="{top-22:.0f}" '
            f'stroke="{t["edge"]}" stroke-width="1"/>']
 
-    label_x, value_x = PAD, 470.0
-    for i, (label, value) in enumerate(rows):
+    label_x, value_x = PAD + 24, 470.0
+    for i, (icon, label, value) in enumerate(rows):
         y = top + i * rh + 6
+        out.append(f'<g transform="translate({PAD},{y - 12:.0f})">{ICONS[icon](t["head"])}</g>')
         out.append(f'<text x="{label_x}" y="{y:.0f}" font-family="{FONT}" font-size="14.5" '
                    f'fill="{t["label"]}">{label}</text>')
         out.append(f'<text x="{value_x}" y="{y:.0f}" text-anchor="end" font-family="{MONO}" '
