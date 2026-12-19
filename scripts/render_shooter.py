@@ -290,9 +290,17 @@ def build(theme_name, at=None):
         # the cell it fires at, so every shot is vertical and the bolt leaves
         # the nose at the instant it fires. The trail starts at zero length and
         # grows behind the head, so nothing ever hangs below the ship.
-        yh = [(0, f"{sy0:.1f}"), (t0, f"{sy0:.1f}"),
-              (t0 + FLIGHT, f"{ty:.1f}"), (t0 + FLIGHT + 0.04, f"{ty:.1f}")]
-        yt = [(tt, f"{min(float(v) + TAIL, sy0):.1f}") for tt, v in yh]
+        # the bolt is parked off the card by its y, not by its opacity: moving
+        # geometry is the one animation the page runs, so hiding by position
+        # means a bolt can never linger or pile up
+        park = -120.0
+        yh = [(0, f"{park:.1f}"), (max(t0 - 0.01, 0.0), f"{park:.1f}"),
+              (t0, f"{sy0:.1f}"), (t0 + FLIGHT, f"{ty:.1f}"),
+              (t0 + FLIGHT + 0.01, f"{park:.1f}"), (cycle, f"{park:.1f}")]
+        yt = [(0, f"{park:.1f}"), (max(t0 - 0.01, 0.0), f"{park:.1f}"),
+              (t0, f"{sy0:.1f}"),
+              (t0 + FLIGHT, f"{min(ty + TAIL, sy0):.1f}"),
+              (t0 + FLIGHT + 0.01, f"{park:.1f}"), (cycle, f"{park:.1f}")]
         on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
                   (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
         for width, op, col in ((9.0, 0.85, t["halo"]), (4.6, 1.0, t["bolt"])):
