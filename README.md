@@ -16,13 +16,6 @@
 -->
 </p>
 
-<p align="left">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg?v=26" />
-  <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg?v=26" width="264" alt="Contribution totals: computed from the live calendar every day" />
-</picture>
-</p>
-
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg?v=26" />
@@ -77,6 +70,12 @@ tools:      [Docker, Git, GitHub,
 graphics:   [OpenGL]
 ```
 
+<h3>Current focus</h3>
+
+- **OnboardX** - n8n workflows that read documents and answer questions with Groq, OCR.space and Face++
+- **This page** - Python scripts that redraw the art from the live contribution calendar every night
+- **Pixel Breakout** - an OpenGL take on brick breaker, written in C++
+
 <h3>By language</h3>
 
 <p align="center">
@@ -101,7 +100,7 @@ graphics:   [OpenGL]
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-dark.svg?v=26" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=26" />
-  <img width="880" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=26" />
+  <img width="800" alt="A ship shooting through my contribution graph" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/shooter-light.svg?v=26" />
 </picture>
 
 <p align="center">
@@ -114,9 +113,9 @@ graphics:   [OpenGL]
 <!--
   ============================ HOW TO CHANGE THIS ============================
   Nothing here is a frozen picture. The two language cards are links that redraw
-  themselves from GitHub every time the page loads. The name plate, the facts,
-  the activity chart and the game are SVG files this repo draws from its own
-  data, and
+  themselves from GitHub every time the page loads. The name plate, the stats
+  card, the activity chart and the game are SVG files this repo draws from its
+  own data, and
   .github/workflows/update-profile-art.yml redraws them every day at 03:17 UTC
   from the live contribution calendar, so they never go stale. To redraw them
   right now: Actions tab, "Update profile art", Run workflow.
@@ -152,39 +151,35 @@ graphics:   [OpenGL]
                       visualstudio idea pycharm clion webstorm androidstudio
                       postman figma blender unity aws gcp azure firebase vercel
                       netlify heroku
-   6. The facts       output/facts-dark.svg and facts-light.svg, drawn by
-                      scripts/render_facts.py from data/contributions.json. The
-                      five numbers are computed on every run, never typed, so
-                      they follow his calendar and his repo count by themselves.
-   7. The donuts      the two links in By language. Same two words in each: the
+   6. The donuts      the two links in By language. Same two words in each: the
                       card name (repos-per-language, most-commit-language) and
                       username=.
-   8. Activity chart  drawn by scripts/render_activity.py. The curve is your real
+   7. Activity chart  drawn by scripts/render_activity.py. The curve is your real
                       weekly counts from data/contributions.json. Colours are in
                       THEMES at the top of that script.
-   9. The game        drawn by scripts/render_shooter.py. Same data file. CYCLE
+   8. The game        drawn by scripts/render_shooter.py. Same data file. CYCLE
                       is the seconds per patrol, SHOTS the shots per patrol,
                       BAND the space under the grid the ship flies in,
                       SHIP_SCALE how big the ship is, and THEMES holds bg, edge,
                       ramp (five brick shades, dark to bright), hull, nose,
-                      cockpit, bolt, glow, hit, hud. Every cell of the grid is
+                      cockpit, bolt, glow, flash, hud. Every cell of the grid is
                       drawn as a brick; the contribution level only picks the
                       shade, which is why the wall is always full.
-  10. The banner     the capsule-render image at the top: text= is the name,
-                      desc= the line under it, color= the three gradient stops,
-                      fontColor= the text. The footer at the bottom is the same
-                      service with section=footer and no text= at all, so it is
-                      only the wave and the gradient.
-  11. Quick info     a fenced yaml block: name, location, focus, hosting, data
+   9. The banner     output/banner.svg, drawn by scripts/render_banner.py in this
+                      repo: the name, the line under it and the gradient all live
+                      in that one script, so nothing depends on a third-party
+                      renderer. The footer is output/footer.svg, drawn by
+                      scripts/render_footer.py, wave included.
+  10. Quick info     a fenced yaml block: name, location, focus, hosting, data
                       and the tools that are not already icons above. Lines stay
                       under about 34 characters and long values continue under
                       the key, so it fits a phone without scrolling sideways.
                       Nothing is listed twice: logos live in the icon row and
                       everything else lives here.
-  12. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
+  11. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
                       read username=ahmdelsayed from GitHub, so they stay current
                       and nothing is stored here.
-  13. The palette     the whole page uses 0B0F14 (near black), 5B9DFF (ice
+  12. The palette     the whole page uses 0B0F14 (near black), 5B9DFF (ice
                       blue), E6EDF3 (text) and 8B98A5 (muted). Change those codes
                       in the links and in the five scripts and the page changes
                       with them.
