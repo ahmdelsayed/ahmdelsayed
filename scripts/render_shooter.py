@@ -13,6 +13,7 @@ inside the file, so it plays anywhere an image plays, GitHub included.
     python3 scripts/render_shooter.py           # writes output/shooter-*.svg
     python3 scripts/render_shooter.py --at 6.4  # one still frame, for previews
 """
+import math
 import sys
 from pathlib import Path
 
@@ -27,19 +28,19 @@ SHIP_SCALE = 1.7      # the sprite is drawn about 40px wide, then scaled up
 NOSE = 21 * SHIP_SCALE  # nose offset above the sprite centre
 LEAD = 1.0            # the name draws itself in before the first shot
 TAIL = 1.7            # hold with the name gone, then the loop starts over
-FLIGHT = 0.50         # bolt travel time from nose to cell
+FLIGHT = 0.46         # bolt travel time from nose to cell
 STARS = 80
 
 THEMES = {
     "dark": dict(bg="#0B0F14", edge="#1E2630",
                  levels=["#12202E", "#17395C", "#22619F", "#3B8AE8", "#93CCFF"],
                  hull="#2E7BE0", nose="#9CC6FF", cockpit="#EAF4FF",
-                 bolt="#FFFFFF", halo="#5B9DFF", glow="#4E9BFF", hud="#7FB6FF",
+                 bolt="#FFFFFF", halo="#5B9DFF", halo_op=0.72, glow="#4E9BFF", hud="#7FB6FF",
                  flash="#EAF4FF", nameedge="#EAF4FF"),
     "light": dict(bg="#ffffff", edge="#9FB0C4",
                   levels=["#E9F0F8", "#CFE1F4", "#9CC1E9", "#3E7CC9", "#1B4F9C"],
                   hull="#1F5BB8", nose="#3C7FE0", cockpit="#0A2C57",
-                  bolt="#FFFFFF", halo="#0B2F66", glow="#2f6fd0", hud="#1F5BB8",
+                  bolt="#FFFFFF", halo="#0B2F66", halo_op=0.92, glow="#2f6fd0", hud="#1F5BB8",
                   flash="#5B9DFF", nameedge="#FFFFFF"),
 }
 
@@ -97,7 +98,7 @@ def schedule(lit, geom):
             t += 0.16
         else:
             dc = abs(c - prev)
-            t += 0.28 + (0.09 * min(dc, 4) if dc else 0.0)
+            t += 0.52 + (0.08 * min(dc, 4) if dc else 0.0)
         times.append(t)
         prev = c
     cycle = t + FLIGHT + 0.9 + TAIL
@@ -157,9 +158,15 @@ def build(theme_name, at=None):
     x0, x1 = gx + 42, gx + grid_w - 42   # keep the whole hull inside the card
 
     def ship_x(time):
-        return min(max(interp([(0, cx(shots[0][1]))] +
-                              [(t0, min(max(cx(c), x0), x1)) for t0, c, r in shots],
-                              time), x0), x1)
+        # the ship holds under the cell it just fired at until the bolt is most
+        # of the way there, then slides to the next column, so every bolt
+        # leaves a nose that is standing still
+        stops = [(0, cx(shots[0][1]))]
+        for t0, c, r in shots:
+            here = min(max(cx(c), x0), x1)
+            stops.append((t0, here))
+            stops.append((t0 + FLIGHT * 0.62, here))
+        return min(max(interp(stops, time), x0), x1)
 
     els = []
     els.append(f'<rect width="{W}" height="{h:.0f}" rx="16" fill="{t["bg"]}"/>')
@@ -238,53 +245,58 @@ def build(theme_name, at=None):
                 els.append(f'<rect {box} fill="{bright}" {edge}/>{shine}')
 
     # every bolt leaves the nose and lands on the cell it was aimed at. The
-    # path is drawn in STEPS positions rather than two, so the eye follows it
-    # the whole way instead of seeing a dot appear at the target.
+    # whole bolt is one group: an animated translate carries it from the nose
+    # to the cell in STEPS positions, so the eye follows it the whole way
+    # instead of seeing a dot appear at the target. The group is rotated onto
+    # the shot's line, so the trail always hangs behind the head along the path
+    # it is flying, and the launch point is the nose at the instant it fires.
     STEPS = 24
-    TAIL = 78.0         # how far the trail hangs behind the head
+    TAIL = 48.0         # how far the trail hangs behind the head
 
-    def travel(t0, start_y, end_y):
-        keys = [(0, f"{start_y:.1f}"), (t0, f"{start_y:.1f}")]
-        for i in range(1, STEPS + 1):
+    def path_keys(t0, sx0, sy0, tx, ty):
+        vals = []
+        for i in range(STEPS + 1):
             f = i / STEPS
-            keys.append((t0 + FLIGHT * f, f"{start_y + (end_y - start_y) * f:.1f}"))
-        keys.append((t0 + FLIGHT + 0.04, f"{end_y:.1f}"))
-        return keys
+            vals.append((t0 + FLIGHT * f,
+                         f"{sx0 + (tx - sx0) * f:.1f},{sy0 + (ty - sy0) * f:.1f}"))
+        vals.append((t0 + FLIGHT + 0.04, f"{tx:.1f},{ty:.1f}"))
+        return vals
+
+    def slide(pairs, dur):
+        ks = ";".join(f"{min(max(tt / dur, 0.0), 1.0):.5f}" for tt, _ in pairs)
+        vs = ";".join(v for _, v in pairs)
+        return (f'<animateTransform attributeName="transform" type="translate" '
+                f'values="{vs}" keyTimes="{ks}" dur="{dur:.3f}s" repeatCount="indefinite"/>')
 
     for k, (t0, c, r) in enumerate(shots):
-        sx, sy = ship_x(t0), ship_y - NOSE
+        sx0, sy0 = ship_x(t0), ship_y - NOSE
         tx, ty = cx(c), cy(r)
+        ang = math.degrees(math.atan2(tx - sx0, sy0 - ty))
+        body = (
+            f'<line x1="0" y1="{TAIL:.1f}" x2="0" y2="0" stroke="{t["halo"]}" '
+            f'stroke-width="16" stroke-linecap="round" opacity="0.22"/>'
+            f'<line x1="0" y1="{TAIL:.1f}" x2="0" y2="0" stroke="{t["halo"]}" '
+            f'stroke-width="9" stroke-linecap="round" opacity="{t["halo_op"]}"/>'
+            f'<line x1="0" y1="{TAIL:.1f}" x2="0" y2="0" stroke="{t["bolt"]}" '
+            f'stroke-width="4.6" stroke-linecap="round"/>'
+            f'<circle cx="0" cy="0" r="8" fill="{t["halo"]}" opacity="0.8"/>'
+            f'<circle cx="0" cy="0" r="4.6" fill="{t["bolt"]}"/>'
+        )
         if at is not None:
             if t0 <= at <= t0 + FLIGHT + 0.04:
                 f = min(max((at - t0) / FLIGHT, 0.0), 1.0)
-                y2 = sy + (ty - sy) * f
-                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
-                           f'stroke="{t["halo"]}" stroke-width="16" stroke-linecap="round" '
-                           f'opacity="0.22"/>')
-                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
-                           f'stroke="{t["halo"]}" stroke-width="9" stroke-linecap="round" '
-                           f'opacity="0.72"/>')
-                els.append(f'<line x1="{sx:.1f}" y1="{y2+TAIL:.1f}" x2="{sx:.1f}" y2="{y2:.1f}" '
-                           f'stroke="{t["bolt"]}" stroke-width="4.6" stroke-linecap="round"/>')
-                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="8" fill="{t["halo"]}" opacity="0.8"/>')
-                els.append(f'<circle cx="{sx:.1f}" cy="{y2:.1f}" r="4.6" fill="{t["bolt"]}"/>')
+                px = sx0 + (tx - sx0) * f
+                py = sy0 + (ty - sy0) * f
+                els.append(f'<g transform="translate({px:.1f},{py:.1f}) '
+                           f'rotate({ang:.2f})">{body}</g>')
             continue
         on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
                   (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
-        for width, op, col in ((16.0, 0.22, t["halo"]), (9.0, 0.72, t["halo"]), (4.6, 1.0, t["bolt"])):
-            els.append(
-                f'<line x1="{sx:.1f}" y1="{sy+TAIL:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" '
-                f'stroke="{col}" stroke-width="{width}" stroke-linecap="round" opacity="0">'
-                f'{animate("y2", travel(t0, sy, ty), cycle)}'
-                f'{animate("y1", travel(t0, sy + TAIL, ty + TAIL), cycle)}'
-                f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
-        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="7" fill="{t["halo"]}" opacity="0">'
-                   f'{animate("cy", travel(t0, sy, ty), cycle)}'
-                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,0.7),(t0+FLIGHT,0.7),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</circle>')
-        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.2" fill="{t["bolt"]}" opacity="0">'
-                   f'{animate("cy", travel(t0, sy, ty), cycle)}'
-                   f'{animate("opacity", on_off, cycle)}</circle>')
-        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
+        els.append(
+            f'<g opacity="0">{slide(path_keys(t0, sx0, sy0, tx, ty), cycle)}'
+            f'<g transform="rotate({ang:.2f})">{body}</g>'
+            f'{animate("opacity", on_off, cycle)}</g>')
+        els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
                    f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
 
