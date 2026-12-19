@@ -5,7 +5,7 @@
   anything here can be edited by changing a word.
 -->
 
-<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1A2E,60:0D2743,100:2A6BD0&height=190&section=header&text=Ahmed%20Elsayed&fontSize=54&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17&descColor=C6DAF2" />
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/banner.svg" />
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF" alt="GitHub" /></a>
