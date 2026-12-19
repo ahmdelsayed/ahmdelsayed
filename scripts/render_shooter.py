@@ -79,11 +79,13 @@ def base_level(c, r):
     seed = (c * 7919 + r * 104729 + 20261127) % (2 ** 31)
     seed = (seed * 1103515245 + 12345) % (2 ** 31)
     v = (seed >> 8) % 100
-    if v < 89:
+    if v < 70:
         return 0
-    if v < 98:
+    if v < 89:
         return 1
-    return 2
+    if v < 97:
+        return 2
+    return 3
 
 
 def schedule(lit, geom):
@@ -98,7 +100,7 @@ def schedule(lit, geom):
             t += 0.16
         else:
             dc = abs(c - prev)
-            t += 0.52 + (0.08 * min(dc, 4) if dc else 0.0)
+            t += 0.58 + (0.08 * min(dc, 4) if dc else 0.0)
         times.append(t)
         prev = c
     cycle = t + FLIGHT + 0.9 + TAIL
@@ -229,10 +231,6 @@ def build(theme_name, at=None):
                 els.append(f'<rect {box} fill="{t["levels"][base_level(c, r)]}"/>')
                 continue
             bright = t["levels"][4]
-            edge = (f'stroke="{t["nameedge"]}" stroke-width="1.2" stroke-opacity="0.55"')
-            shine = (f'<rect x="{x + 2.4:.2f}" y="{y + 2.2:.2f}" width="{cell - 4.8:.2f}" '
-                     f'height="{cell * 0.2:.2f}" rx="{cell * 0.1:.2f}" fill="{t["nameedge"]}" '
-                     f'opacity="0.5"/>')
             draw = LEAD * 0.5 + 0.018 * c
             td = hit[(c, r)]
             els.append(f'<rect {box} fill="{t["levels"][0]}"/>')
@@ -240,9 +238,9 @@ def build(theme_name, at=None):
                 pairs = [(0, 0), (draw, 0), (draw + 0.10, 1), (td, 1),
                          (td + 0.12, 0), (cycle, 0)]
                 els.append(f'<g opacity="0">{animate("opacity", pairs, cycle)}'
-                           f'<rect {box} fill="{bright}" {edge}/>{shine}</g>')
+                           f'<rect {box} fill="{bright}"/></g>')
             elif draw + 0.10 <= at < td:
-                els.append(f'<rect {box} fill="{bright}" {edge}/>{shine}')
+                els.append(f'<rect {box} fill="{bright}"/>')
 
     # every bolt leaves the nose and lands on the cell it was aimed at. The
     # whole bolt is one group: an animated translate carries it from the nose
@@ -251,6 +249,7 @@ def build(theme_name, at=None):
     # the shot's line, so the trail always hangs behind the head along the path
     # it is flying, and the launch point is the nose at the instant it fires.
     STEPS = 24
+    bolt_kf = []
     TAIL = 48.0         # how far the trail hangs behind the head
 
     def path_keys(t0, sx0, sy0, tx, ty):
@@ -261,12 +260,6 @@ def build(theme_name, at=None):
                          f"{sx0 + (tx - sx0) * f:.1f},{sy0 + (ty - sy0) * f:.1f}"))
         vals.append((t0 + FLIGHT + 0.04, f"{tx:.1f},{ty:.1f}"))
         return vals
-
-    def slide(pairs, dur):
-        ks = ";".join(f"{min(max(tt / dur, 0.0), 1.0):.5f}" for tt, _ in pairs)
-        vs = ";".join(v for _, v in pairs)
-        return (f'<animateTransform attributeName="transform" type="translate" '
-                f'values="{vs}" keyTimes="{ks}" dur="{dur:.3f}s" repeatCount="indefinite"/>')
 
     for k, (t0, c, r) in enumerate(shots):
         sx0, sy0 = ship_x(t0), ship_y - NOSE
@@ -290,12 +283,20 @@ def build(theme_name, at=None):
                 els.append(f'<g transform="translate({px:.1f},{py:.1f}) '
                            f'rotate({ang:.2f})">{body}</g>')
             continue
-        on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
-                  (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
+        a = max(t0 / cycle, 0.0) * 100
+        b = min((t0 + FLIGHT) / cycle, 1.0) * 100
+        c_end = min((t0 + FLIGHT + 0.02) / cycle, 1.0) * 100
+        move = f"translate({sx0:.1f}px,{sy0:.1f}px) rotate({ang:.2f}deg)"
+        stop = f"translate({tx:.1f}px,{ty:.1f}px) rotate({ang:.2f}deg)"
+        bolt_kf.append(
+            f'@keyframes bolt{k}{{0%{{opacity:0;transform:{move}}}'
+            f'{a:.3f}%{{opacity:1;transform:{move}}}'
+            f'{b:.3f}%{{opacity:1;transform:{stop}}}'
+            f'{c_end:.3f}%{{opacity:0;transform:{stop}}}'
+            f'100%{{opacity:0;transform:{stop}}}}}')
         els.append(
-            f'<g opacity="0">{slide(path_keys(t0, sx0, sy0, tx, ty), cycle)}'
-            f'<g transform="rotate({ang:.2f})">{body}</g>'
-            f'{animate("opacity", on_off, cycle)}</g>')
+            f'<g style="opacity:0;animation:bolt{k} {cycle:.2f}s linear infinite">'
+            f'{body}</g>')
         els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
                    f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
@@ -399,7 +400,7 @@ def build(theme_name, at=None):
             rec.append((t0 + 0.11, "translateY(0)"))
         rec = sorted(rec)
         rk = "".join(f'{min(t/cycle,1)*100:.3f}%{{transform:{v}}}' for t, v in rec)
-        head += (f'<style>@keyframes patrol{{{pk}}}'
+        head += (f'<style>{"".join(bolt_kf)}@keyframes patrol{{{pk}}}'
                  f'@keyframes bank{{{bk}}}'
                  f'@keyframes recoil{{{rk}}}'
                  f'@keyframes prog{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}'
