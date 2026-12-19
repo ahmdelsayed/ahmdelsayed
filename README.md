@@ -23,6 +23,14 @@
 </picture>
 </p>
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
+  <img width="100%" alt="Profile stats: stars, contributions, pull requests, issues, streaks and a computed grade" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/stats-light.svg" />
+</picture>
+</p>
+
 <h3>Languages &amp; Tools</h3>
 
 <p align="left">
