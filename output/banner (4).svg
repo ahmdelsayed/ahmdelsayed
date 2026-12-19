@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-label="Ahmed Elsayed">
+<defs>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#0A1A2E" stop-opacity="1"/><stop offset="0.60" stop-color="#0D2743" stop-opacity="1"/><stop offset="1.00" stop-color="#2A6BD0" stop-opacity="1"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#3D82E6" stop-opacity="1"/>
+<stop offset="1" stop-color="#79BAFF" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<rect width="880" height="190" fill="url(#band)"/>
+<path d="M660 190 L760 0 L880 0 L880 190 Z" fill="url(#sweep)"/>
+<path d="M812 190 L862 0 L880 0 L880 190 Z" fill="#79BAFF"/>
+<path d="M0 164 C 150 146, 300 182, 470 168 S 760 150, 880 166 L880 190 L0 190 Z" fill="#123A66"/>
+<path d="M0 164 C 150 146, 300 182, 470 168 S 760 150, 880 166" fill="none" stroke="#79BAFF" stroke-width="2"/>
+<text x="440" y="86" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#FFFFFF">Ahmed Elsayed</text>
+<text x="440" y="120" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#C6DAF2">I build web apps, APIs, and the automation that connects them.</text>
+</svg>
