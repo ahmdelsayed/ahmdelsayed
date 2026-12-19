@@ -77,12 +77,6 @@ tools:      [Docker, Git, GitHub,
 graphics:   [OpenGL]
 ```
 
-<h3>Current focus</h3>
-
-- **OnboardX** - n8n workflows that read documents and answer questions with Groq, OCR.space and Face++
-- **This page** - Python scripts that redraw the art from the live contribution calendar every night
-- **Pixel Breakout** - an OpenGL take on brick breaker, written in C++
-
 <h3>By language</h3>
 
 <p align="center">
