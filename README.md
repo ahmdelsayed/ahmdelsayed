@@ -5,7 +5,7 @@
   anything here can be edited by changing a word.
 -->
 
-<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/banner.gif" />
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/banner-waves.svg" />
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF" alt="GitHub" /></a>
@@ -100,7 +100,7 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
   <img src="https://img.shields.io/github/followers/ahmdelsayed?style=for-the-badge&label=FOLLOWERS&color=2F6FD0&labelColor=0B0F14&logo=github&logoColor=E6EDF3" alt="Followers" />
 </p>
 
-<img width="100%" alt="" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/footer.gif" />
+<img width="100%" alt="" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/footer-waves.svg" />
 
 <!--
   ============================ HOW TO CHANGE THIS ============================
@@ -157,15 +157,15 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
                       cockpit, bolt, glow, flash, hud. Every cell of the grid is
                       drawn as a brick; the contribution level only picks the
                       shade, which is why the wall is always full.
-   9. The banner     output/banner.svg and output/footer.svg, drawn by
-                      scripts/render_banner.py and scripts/render_footer.py in
-                      this repo: the name, the line under it and the gradients
-                      all live in those scripts, so nothing depends on a
-                      third-party renderer. The page shows output/banner.gif and
-                      output/footer.gif, the same artwork with its wave line
-                      drifting slowly and evenly over an eight-second loop,
-                      because GitHub does not run CSS animation inside a
-                      README image.
+   9. The bookends   output/banner-waves.svg and output/footer-waves.svg: a
+                      near-black band carrying two translucent waves, cyan to
+                      purple. They hang from the top edge in the banner and from
+                      the bottom edge in the footer, so the pair frames the page
+                      top and bottom. Each wave is a single path and only its
+                      shape is animated, over twenty seconds, with the second
+                      wave running half a cycle behind so the two drift against
+                      each other. The name and the line under it are plain text
+                      in the banner file; the footer carries no text.
   10. Quick info     a fenced yaml block: name, location, focus, hosting, data
                       and the tools that are not already icons above. Lines stay
                       under about 34 characters and long values continue under
