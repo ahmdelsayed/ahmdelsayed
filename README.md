@@ -5,7 +5,7 @@
   anything here can be edited by changing a word.
 -->
 
-<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B2A55,55:2F6FD0,100:5B9DFF&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F14,55:123E7A,100:2F6FD0&height=190&section=header&text=Ahmed%20Elsayed&fontSize=52&fontColor=E6EDF3&animation=fadeIn&fontAlignY=36&desc=I%20build%20web%20apps%2C%20APIs%20and%20the%20automation%20that%20connects%20them&descAlignY=58&descSize=17" />
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-ahmdelsayed-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF&labelColor=0B0F14" alt="GitHub" /></a>
@@ -131,7 +131,7 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
   <img src="https://img.shields.io/github/followers/ahmdelsayed?style=for-the-badge&label=FOLLOWERS&color=2F6FD0&labelColor=0B0F14&logo=github&logoColor=E6EDF3" alt="Followers" />
 </p>
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:5B9DFF,60:2F6FD0,100:0B2A55&height=130&section=footer&fontSize=18&fontColor=E6EDF3&text=thanks%20for%20stopping%20by" />
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:2F6FD0,55:123E7A,100:0B0F14&height=130&section=footer&fontSize=18&fontColor=E6EDF3&text=thanks%20for%20stopping%20by" />
 
 <!--
   ============================ HOW TO CHANGE THIS ============================
