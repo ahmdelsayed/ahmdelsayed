@@ -295,7 +295,7 @@ def build(theme_name, at=None):
             f'{c_end:.3f}%{{opacity:0;transform:{stop}}}'
             f'100%{{opacity:0;transform:{stop}}}}}')
         els.append(
-            f'<g style="opacity:0;animation:bolt{k} {cycle:.2f}s linear infinite">'
+            f'<g style="animation:bolt{k} {cycle:.2f}s linear infinite">'
             f'{body}</g>')
         els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
