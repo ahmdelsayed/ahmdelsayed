@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W = 800             # the game strip is narrower than the charts above it
-COLS, ROWS = 27, 11
+COLS, ROWS = 27, 9
 GAP = 2.0
 PAD = 24.0          # keeps the name clear of the card edge at phone width
 TOP = 14.0
@@ -56,7 +56,7 @@ GLYPHS = {
     "Y": ["#.#", "#.#", ".#.", ".#.", ".#."],
 }
 LETTER_GAP = 2      # blank columns between letters, so AHMED spans the grid
-LINES = (("AHMED", 3),)
+LINES = (("AHMED", 2),)
 
 
 def name_cells():
@@ -295,7 +295,7 @@ def build(theme_name, at=None):
 
         hx, hy = axis(sx0, tx), axis(sy0, ty)
         qx = [(tt, f"{float(v) - TAIL * ux:.1f}") for tt, v in hx]
-        qy = [(tt, f"{float(v) - TAIL * uy:.1f}") for tt, v in hy]
+        qy = [(tt, f"{min(float(v) - TAIL * uy, sy0):.1f}") for tt, v in hy]
         on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
                   (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
         for width, op, col in ((16.0, 0.22, t["halo"]), (9.0, 0.72, t["halo"]),
@@ -367,13 +367,21 @@ def build(theme_name, at=None):
                    f'font-family="{hud_font}" font-size="16" font-weight="700" '
                    f'letter-spacing="1.6">{done:05d}</text>')
     for k, (t0, c, r) in enumerate([] if at is not None else shots):
-        start = 0.0 if k == 0 else t0 + FLIGHT + 0.02
-        end = cycle if k == len(shots) - 1 else shots[k + 1][0] + FLIGHT - 0.02
+        start = 0.0 if k == 0 else t0 + FLIGHT
+        last = k == len(shots) - 1
+        end = cycle if last else shots[k + 1][0] + FLIGHT
+        if k == 0:
+            pairs = [(0, 1), (end - 0.01, 1), (end, 0), (cycle, 0)]
+        elif last:
+            pairs = [(0, 0), (start - 0.01, 0), (start, 1), (cycle, 1)]
+        else:
+            pairs = [(0, 0), (start - 0.01, 0), (start, 1),
+                     (end - 0.01, 1), (end, 0), (cycle, 0)]
         els.append(
             f'<text x="92" y="{h-12:.0f}" fill="{t["hud"]}" opacity="0" '
             f'font-family="{hud_font}" font-size="16" font-weight="700" '
             f'letter-spacing="1.6">'
-            f'{animate("opacity", [(0,0),(start,1),(end,1),(min(end+0.02,cycle),0),(cycle,0)], cycle)}'
+            f'{animate("opacity", pairs, cycle)}'
             f'{k+1:05d}</text>')
     caret_x = 92 + 5 * 11 + 4
     blink = ('' if at is not None else
