@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="248" viewBox="0 0 300 248" role="img" aria-label="Ahmed Elsayed">
+<line x1="0" y1="6" x2="300" y2="6" stroke="#5B9DFF" stroke-width="1" opacity="0.35"/>
+<text x="0" y="100" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2.4" fill="#E6EDF3">Ahmed</text>
+<text x="0" y="176" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2.4" fill="#5B9DFF">Elsayed</text>
+<rect x="0" y="198" width="56" height="3" fill="#5B9DFF"/>
+</svg>
