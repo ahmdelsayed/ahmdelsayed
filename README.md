@@ -47,25 +47,17 @@
   <img src="https://skillicons.dev/icons?i=vscode" width="36" alt="VS Code" />
   <img src="https://skillicons.dev/icons?i=visualstudio" width="36" alt="Visual Studio" />
 </p>
-
-<p><sub>Also: n8n automation &middot; Cisco Packet Tracer &middot; Java Swing &middot; OpenGL &middot; SQL Server &middot; Tkinter &middot; Streamlit &middot; NumPy &middot; pandas &middot; Matplotlib &middot; Jupyter</sub></p>
-
 <h3>Quick info</h3>
 
 ```yaml
-name:        Ahmed Elsayed
-located_in:  Egypt
-focus:       web apps, APIs and automation
-languages:   [Python, JavaScript, Java, C++,
-              SQL, HTML, CSS]
-frameworks:  [React, FastAPI, Flask, Tailwind,
-              Vite]
-databases:   [PostgreSQL, Neon Postgres,
-              SQLite, SQL Server]
-hosting:     [Railway, Vercel]
-tools:       [Docker, Git, GitHub, VS Code,
-              Visual Studio, n8n, Groq, Tkinter,
-              OpenGL, Cisco Packet Tracer]
+name:       Ahmed Elsayed
+located_in: Egypt
+focus:      web apps and APIs
+hosting:    [Railway, Vercel]
+data:       [Neon Postgres]
+tools:      [n8n, Groq, Tkinter,
+             OpenGL, SQL Server,
+             Cisco Packet Tracer]
 ```
 
 <h3>Current focus</h3>
@@ -172,9 +164,12 @@ tools:       [Docker, Git, GitHub, VS Code,
                       fontColor= the text. The footer at the bottom is the same
                       service with section=footer and no text= at all, so it is
                       only the wave and the gradient.
-  11. Quick info     the yaml block and the Current focus list are plain text in
-                      the README, not images. Edit the lines in place and keep
-                      them to things the repos can prove.
+  11. Quick info     a fenced yaml block: name, location, focus, hosting, data
+                      and the tools that are not already icons above. Lines stay
+                      under about 34 characters and long values continue under
+                      the key, so it fits a phone without scrolling sideways.
+                      Nothing is listed twice: logos live in the icon row and
+                      everything else lives here.
   12. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
                       read username=ahmdelsayed from GitHub, so they stay current
                       and nothing is stored here.
