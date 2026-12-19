@@ -65,10 +65,18 @@ class El:
                 if ks[-1] < 1.0:
                     ks.append(1.0)
                     vs.append(vs[-1])
-                inner += (f'<animate attributeName="{name}" dur="{CYCLE}s" '
-                          f'repeatCount="indefinite" calcMode="linear" '
-                          f'keyTimes="{";".join(f"{k:.5f}" for k in ks)}" '
-                          f'values="{";".join(str(v) for v in vs)}"/>')
+                if name == "transform":
+                    # Chrome needs animateTransform with an explicit type; a
+                    # plain <animate> on transform leaves the ship at 0,0.
+                    inner += (f'<animateTransform attributeName="transform" type="translate" '
+                              f'dur="{CYCLE}s" repeatCount="indefinite" calcMode="linear" '
+                              f'keyTimes="{";".join(f"{k:.5f}" for k in ks)}" '
+                              f'values="{";".join(str(v) for v in vs)}"/>')
+                else:
+                    inner += (f'<animate attributeName="{name}" dur="{CYCLE}s" '
+                              f'repeatCount="indefinite" calcMode="linear" '
+                              f'keyTimes="{";".join(f"{k:.5f}" for k in ks)}" '
+                              f'values="{";".join(str(v) for v in vs)}"/>')
             else:
                 v = interp(keys, at)
                 attrs[name] = f"translate({v})" if name == "transform" else v
