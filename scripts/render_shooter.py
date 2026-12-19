@@ -32,10 +32,10 @@ THEMES = {
                  ramp=["#1D2733", "#22456E", "#2F5E9E", "#4485D6", "#5B9DFF"],
                  hull="#5b9dff", nose="#A8CBFF", cockpit="#F2F8FF",
                  bolt="#EAF3FF", glow="#5b9dff", hit="#ffffff", hud="#5b9dff"),
-    "light": dict(bg="#ffffff", edge="#e3e5e9",
-                  ramp=["#E8ECF1", "#CFE0F8", "#9DC2F2", "#5B9DFF", "#2F6FD0"],
-                  hull="#2F6FD0", nose="#5B9DFF", cockpit="#12365F",
-                  bolt="#1F4F8F", glow="#2f6fd0", hit="#0B2544", hud="#2F6FD0"),
+    "light": dict(bg="#ffffff", edge="#9FB0C4",
+                  ramp=["#D5DCE6", "#A9C3E8", "#6E9BDD", "#2F6FD0", "#123E7A"],
+                  hull="#1F5BB8", nose="#3C7FE0", cockpit="#0A2C57",
+                  bolt="#0E3E7E", glow="#2f6fd0", hit="#06213F", hud="#1F5BB8"),
 }
 
 
@@ -230,6 +230,12 @@ def build(theme_name, at=None):
                                    (t0 + 0.24, f"{ty:.1f}"), (t0 + 0.25, f"{ty:.1f}")]),
                            ("opacity", [(0, 0), (t0, 0), (t0 + 0.02, op),
                                         (t0 + 0.24, op), (t0 + 0.26, 0)])]))
+        # the impact: a bright burst that blooms and dies in a quarter second
+        els.append(El("circle", dict(cx=f"{tx:.1f}", cy=f"{ty:.1f}", r=2.0, fill=t["hit"],
+                                     opacity=0, style="filter:blur(0.4px)"),
+                      [("r", [(0, 2.0), (t0 + 0.24, 2.0), (t0 + 0.40, 11)]),
+                       ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.27, 0.95),
+                                    (t0 + 0.44, 0)])]))
         # the hit: white flash on the cell, a ring, four sparks
         els.append(El("rect", dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
                                    width=f"{cell:.2f}", height=f"{cell:.2f}",
@@ -239,16 +245,23 @@ def build(theme_name, at=None):
                                      stroke=t["hit"], opacity=0, **{"stroke-width": 1.4}),
                       [("r", [(0, 1.5), (t0 + 0.24, 1.5), (t0 + 0.72, 13)]),
                        ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.28, 0.85), (t0 + 0.72, 0)])]))
+        els.append(El("rect", dict(x=f"{gx + c*pitch:.2f}", y=f"{gy + r*pitch:.2f}",
+                                   width=f"{cell:.2f}", height=f"{cell:.2f}",
+                                   rx=f"{cell*0.22:.2f}", fill="none", stroke=t["edge"],
+                                   **{"stroke-width": 1, "stroke-dasharray": "2 2"},
+                                   opacity=0),
+                      [("opacity", [(0, 0), (td_ := t0 + 0.40, 0), (t0 + 0.42, 0.75),
+                                    (CYCLE, 0.75)])]))
         # the brick itself breaks apart: six shards fly out and fade
         for i, (dx, dy, rot) in enumerate([(9, -11, 40), (-9, -12, -35), (12, 6, 25),
                                            (-11, 7, -30), (5, -14, 15), (-6, 12, -20)]):
-            els.append(El("rect", dict(x=f"{tx - 1.6:.1f}", y=f"{ty - 1.6:.1f}",
-                                       width="3.2", height="3.2", rx="0.8",
+            els.append(El("rect", dict(x=f"{tx - 2.3:.1f}", y=f"{ty - 2.3:.1f}",
+                                       width="4.6", height="4.6", rx="1.1",
                                        fill=t["ramp"][min(level + 1, 4)], opacity=0),
-                          [("x", [(0, f"{tx - 1.6:.1f}"), (t0 + 0.24, f"{tx - 1.6:.1f}"),
-                                  (t0 + 0.78, f"{tx - 1.6 + dx:.1f}")]),
-                           ("y", [(0, f"{ty - 1.6:.1f}"), (t0 + 0.24, f"{ty - 1.6:.1f}"),
-                                  (t0 + 0.78, f"{ty - 1.6 + dy:.1f}")]),
+                          [("x", [(0, f"{tx - 2.3:.1f}"), (t0 + 0.24, f"{tx - 2.3:.1f}"),
+                                  (t0 + 0.78, f"{tx - 2.3 + dx:.1f}")]),
+                           ("y", [(0, f"{ty - 2.3:.1f}"), (t0 + 0.24, f"{ty - 2.3:.1f}"),
+                                  (t0 + 0.78, f"{ty - 2.3 + dy:.1f}")]),
                            ("opacity", [(0, 0), (t0 + 0.23, 0), (t0 + 0.26, 1),
                                         (t0 + 0.78, 0)])]))
         for dx, dy in [(11, -10), (-10, -12), (14, 5), (-13, 4)]:
@@ -267,8 +280,8 @@ def build(theme_name, at=None):
     step = max(1, total // SHOTS)
     for idx, (k, t0, c, r) in enumerate(shots):
         val = min(total, step * (k + 1))
-        start = 0.0 if k == 0 else t0 + 0.24
-        end = CYCLE if idx == len(shots) - 1 else shots[idx + 1][1] + 0.24
+        start = 0.0 if k == 0 else t0 + 0.27
+        end = CYCLE if idx == len(shots) - 1 else shots[idx + 1][1] + 0.245
         hud_parts.append(El("text", dict(x="22", y=f"{h-13:.0f}", fill=t["hud"], opacity=0,
                                          **{"font-family": "'Courier New', monospace",
                                             "font-size": 11, "letter-spacing": "1.6"}),
