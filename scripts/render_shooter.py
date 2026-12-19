@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-W = 880
+W = 800             # the game strip is narrower than the charts above it
 COLS, ROWS = 27, 11
 GAP = 2.0
 PAD = 24.0          # keeps the name clear of the card edge at phone width
@@ -34,11 +34,13 @@ THEMES = {
     "dark": dict(bg="#0B0F14", edge="#1E2630",
                  levels=["#12202E", "#17395C", "#22619F", "#3B8AE8", "#93CCFF"],
                  hull="#2E7BE0", nose="#9CC6FF", cockpit="#EAF4FF",
-                 bolt="#DCEBFF", glow="#4E9BFF", hud="#7FB6FF"),
+                 bolt="#DCEBFF", glow="#4E9BFF", hud="#7FB6FF",
+                 flash="#EAF4FF"),
     "light": dict(bg="#ffffff", edge="#9FB0C4",
                   levels=["#E9F0F8", "#CFE1F4", "#9CC1E9", "#3E7CC9", "#1B4F9C"],
                   hull="#1F5BB8", nose="#3C7FE0", cockpit="#0A2C57",
-                  bolt="#0E3E7E", glow="#2f6fd0", hud="#1F5BB8"),
+                  bolt="#0E3E7E", glow="#2f6fd0", hud="#1F5BB8",
+                  flash="#5B9DFF"),
 }
 
 # five-row block letters, three columns wide
@@ -194,8 +196,8 @@ def build(theme_name, at=None):
             td = hit[(c, r)]
             els.append(f'<rect {box} fill="{t["levels"][0]}"/>')
             if at is None:
-                pairs = [(0, 0), (draw, 0), (draw + 0.10, 1), (td - 0.02, 1),
-                         (td + 0.02, 0), (cycle, 0)]
+                pairs = [(0, 0), (draw, 0), (draw + 0.10, 1), (td, 1),
+                         (td + 0.12, 0), (cycle, 0)]
                 els.append(f'<rect {box} fill="{bright}" opacity="0">'
                            f'{animate("opacity", pairs, cycle)}</rect>')
             elif draw + 0.10 <= at < td:
@@ -241,6 +243,32 @@ def build(theme_name, at=None):
         els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("cy", travel(t0, sy, ty), cycle)}'
                    f'{animate("opacity", on_off, cycle)}</circle>')
+        els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
+                   f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
+                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
+
+    # the hit: the bolt reaches the square, the square flares white for a beat
+    # and a ring bursts out of it, then the square drops to the dim level. This
+    # is the frame the eye lands on, so it gets its own, brighter moment.
+    for (c, r), td in sorted(hit.items(), key=lambda kv: kv[1]):
+        tx, ty = cx(c), cy(r)
+        over = cell * 0.13
+        box = (f'x="{gx + c * pitch - over:.2f}" y="{gy + r * pitch - over:.2f}" '
+               f'width="{cell + 2 * over:.2f}" height="{cell + 2 * over:.2f}" '
+               f'rx="{(cell + 2 * over) * 0.22:.2f}"')
+        if at is None:
+            els.append(f'<rect {box} fill="{t["flash"]}" opacity="0">'
+                       f'{animate("opacity", [(0,0),(td-0.06,0),(td-0.01,1),(td+0.06,0.9),(td+0.18,0),(cycle,0)], cycle)}</rect>')
+            els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="none" '
+                       f'stroke="{t["glow"]}" stroke-width="2.2" opacity="0">'
+                       f'{animate("r", [(0,cell*0.5),(td,cell*0.5),(td+0.26,cell*1.75),(cycle,cell*1.75)], cycle)}'
+                       f'{animate("opacity", [(0,0),(td,0),(td+0.02,0.85),(td+0.26,0),(cycle,0)], cycle)}</circle>')
+        elif td - 0.01 <= at <= td + 0.20:
+            els.append(f'<rect {box} fill="{t["flash"]}"/>')
+            f = (at - td) / 0.26
+            els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{cell*(0.5+1.25*max(f,0)):.1f}" '
+                       f'fill="none" stroke="{t["glow"]}" stroke-width="2.2" '
+                       f'opacity="{max(0.0, 0.9*(1-f)):.2f}"/>')
 
     # progress bar: fills across the run, snaps back when the name returns
     bar_y = h - 7
