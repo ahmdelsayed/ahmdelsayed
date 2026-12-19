@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
-BASE = "https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/output/"
+BASE = "https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/"
 PATTERN = re.compile(
     re.escape(BASE) + r"([a-z]+-(?:dark|light)\.svg)(?:\?v=[0-9A-Za-z._-]+)?"
 )
