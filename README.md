@@ -52,22 +52,16 @@
 
 <h3>Quick info</h3>
 
-```yaml
-name:       Ahmed Elsayed
-located_in: Egypt
-focus:      web apps and APIs
-languages:  [Python, JavaScript,
-             Java, C++, SQL, HTML, CSS]
-frameworks: [React, FastAPI,
-             Flask, Tailwind, Vite]
-databases:  [PostgreSQL, Neon,
-             SQLite, SQL Server]
-hosting:    [Railway, Vercel]
-tools:      [Docker, Git, GitHub,
-             VS Code, Visual Studio,
-             n8n, Groq, Tkinter,
-             OpenGL, Cisco Packet Tracer]
-```
+<p>
+<b>name</b> Ahmed Elsayed<br />
+<b>located_in</b> Egypt<br />
+<b>focus</b> web apps, APIs and automation<br />
+<b>languages</b> Python, JavaScript, Java, C++, SQL, HTML, CSS<br />
+<b>frameworks</b> React, FastAPI, Flask, Tailwind, Vite<br />
+<b>databases</b> PostgreSQL, Neon Postgres, SQLite, SQL Server<br />
+<b>hosting</b> Railway, Vercel<br />
+<b>tools</b> Docker, Git, GitHub, VS Code, Visual Studio, n8n, Groq, Tkinter, OpenGL, Cisco Packet Tracer
+</p>
 
 <h3>Current focus</h3>
 
@@ -173,9 +167,11 @@ tools:      [Docker, Git, GitHub,
                       fontColor= the text. The footer at the bottom is the same
                       service with section=footer and no text= at all, so it is
                       only the wave and the gradient.
-  11. Quick info     the yaml block and the Current focus list are plain text in
-                      the README, not images. Edit the lines in place and keep
-                      them to things the repos can prove.
+  11. Quick info     the labelled lines and the Current focus list are plain
+                      text in the README, not images and not a code block, so
+                      they wrap on a phone instead of scrolling sideways. Edit
+                      the lines in place and keep them to things the repos can
+                      prove.
   12. The counters   PROFILE VIEWS is komarev.com, FOLLOWERS is shields.io. Both
                       read username=ahmdelsayed from GitHub, so they stay current
                       and nothing is stored here.
