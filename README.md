@@ -53,19 +53,20 @@
 <h3>Quick info</h3>
 
 ```yaml
-name:        Ahmed Elsayed
-located_in:  Egypt
-focus:       web apps, APIs and automation
-languages:   [Python, JavaScript, Java, C++,
-              SQL, HTML, CSS]
-frameworks:  [React, FastAPI, Flask, Tailwind,
-              Vite]
-databases:   [PostgreSQL, Neon Postgres,
-              SQLite, SQL Server]
-hosting:     [Railway, Vercel]
-tools:       [Docker, Git, GitHub, VS Code,
-              Visual Studio, n8n, Groq, Tkinter,
-              OpenGL, Cisco Packet Tracer]
+name:       Ahmed Elsayed
+located_in: Egypt
+focus:      web apps and APIs
+languages:  [Python, JavaScript,
+             Java, C++, SQL, HTML, CSS]
+frameworks: [React, FastAPI,
+             Flask, Tailwind, Vite]
+databases:  [PostgreSQL, Neon,
+             SQLite, SQL Server]
+hosting:    [Railway, Vercel]
+tools:      [Docker, Git, GitHub,
+             VS Code, Visual Studio,
+             n8n, Groq, Tkinter,
+             OpenGL, Cisco Packet Tracer]
 ```
 
 <h3>Current focus</h3>
