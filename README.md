@@ -5,7 +5,7 @@
   anything here can be edited by changing a word.
 -->
 
-<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/banner.svg" />
+<img width="100%" alt="Ahmed Elsayed - I build web apps, APIs and the automation that connects them" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/banner.gif" />
 
 <p align="center">
   <a href="https://github.com/ahmdelsayed"><img src="https://img.shields.io/badge/GitHub-0B2F66?style=for-the-badge&logo=github&logoColor=5B9DFF" alt="GitHub" /></a>
@@ -100,7 +100,7 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
   <img src="https://img.shields.io/github/followers/ahmdelsayed?style=for-the-badge&label=FOLLOWERS&color=2F6FD0&labelColor=0B0F14&logo=github&logoColor=E6EDF3" alt="Followers" />
 </p>
 
-<img width="100%" alt="" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/footer.svg" />
+<img width="100%" alt="" src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/footer.gif" />
 
 <!--
   ============================ HOW TO CHANGE THIS ============================
@@ -157,11 +157,14 @@ tools:      [Docker, Git, GitHub, VS Code, Visual Studio, Cisco Packet Tracer]
                       cockpit, bolt, glow, flash, hud. Every cell of the grid is
                       drawn as a brick; the contribution level only picks the
                       shade, which is why the wall is always full.
-   9. The banner     output/banner.svg, drawn by scripts/render_banner.py in this
-                      repo: the name, the line under it and the gradient all live
-                      in that one script, so nothing depends on a third-party
-                      renderer. The footer is output/footer.svg, drawn by
-                      scripts/render_footer.py, wave included.
+   9. The banner     output/banner.svg and output/footer.svg, drawn by
+                      scripts/render_banner.py and scripts/render_footer.py in
+                      this repo: the name, the line under it and the gradients
+                      all live in those scripts, so nothing depends on a
+                      third-party renderer. The page shows output/banner.gif and
+                      output/footer.gif, the same artwork with a slow light
+                      sweep, because GitHub does not run CSS animation inside a
+                      README image.
   10. Quick info     a fenced yaml block: name, location, focus, hosting, data
                       and the tools that are not already icons above. Lines stay
                       under about 34 characters and long values continue under
