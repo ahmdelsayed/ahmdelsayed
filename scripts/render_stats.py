@@ -64,41 +64,62 @@ def build(theme_name):
         (f"{current:,}", "day current streak"),
         (f"{longest:,}", "day longest streak"),
     ]
-    cols, rows = 4, 2
-    cw = (W - 2 * PAD) / cols
-    rh = 74.0
-    top = 104.0
-    h = top + rows * rh + 54
+    rows = [
+        ("Total Stars Earned", f"{stars:,}"),
+        ("Total Commits", f"{total:,}"),
+        ("Total Pull Requests", f"{prs:,}"),
+        ("Total Issues Opened", f"{issues:,}"),
+        ("Contributed To", f"{contributed:,} repos"),
+        ("Current Streak", f"{current:,} days"),
+        ("Longest Streak", f"{longest:,} days"),
+    ]
+    top = 96.0
+    rh = 30.0
+    h = top + len(rows) * rh + 34
+    mark = ("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 "
+            "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13"
+            "-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66"
+            ".07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15"
+            "-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 "
+            "1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 "
+            "1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 "
+            "1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z")
+    name = d.get("username") or "ahmdelsayed"
+    title = f"{name}'s GitHub Stats" if False else "Ahmed Elsayed's GitHub Stats"
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" '
-           f'viewBox="0 0 {W} {h:.0f}" role="img" aria-label="Profile stats">',
+           f'viewBox="0 0 {W} {h:.0f}" role="img" aria-label="{title}">',
            f'<rect width="{W}" height="{h:.0f}" rx="14" fill="{t["bg"]}"/>',
            f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1:.0f}" rx="14" fill="none" '
            f'stroke="{t["edge"]}"/>',
-           f'<text x="{PAD}" y="42" font-family="{FONT}" font-size="15" font-weight="700" '
-           f'fill="{t["head"]}">GitHub profile stats</text>',
-           f'<text x="{PAD}" y="64" font-family="{FONT}" font-size="11" '
-           f'fill="{t["label"]}">{rng}</text>']
+           # the mark and the title, the way a stats widget opens
+           f'<g transform="translate({PAD},{PAD+2}) scale(1.5)"><path d="{mark}" fill="{t["head"]}"/></g>',
+           f'<text x="{PAD+34}" y="{PAD+22}" font-family="{FONT}" font-size="19" font-weight="700" '
+           f'fill="{t["head"]}">{title}</text>',
+           f'<text x="{PAD+34}" y="{PAD+42}" font-family="{MONO}" font-size="11" '
+           f'fill="{t["label"]}">{rng}</text>',
+           f'<line x1="{PAD}" y1="{top-22:.0f}" x2="{W-PAD}" y2="{top-22:.0f}" '
+           f'stroke="{t["edge"]}" stroke-width="1"/>']
 
-    for i, (num, label) in enumerate(cells):
-        c, r = i % cols, i // cols
-        cx = PAD + c * cw
-        cy = top + r * rh
-        out.append(f'<rect x="{cx:.0f}" y="{cy-26:.0f}" width="{cw-14:.0f}" height="{rh-16:.0f}" '
-                   f'rx="10" fill="{t["chip"]}" stroke="{t["chip_edge"]}"/>')
-        out.append(f'<text x="{cx+14:.0f}" y="{cy+2:.0f}" font-family="{MONO}" font-size="21" '
-                   f'font-weight="700" fill="{t["num"]}">{num}</text>')
-        out.append(f'<text x="{cx+14:.0f}" y="{cy+20:.0f}" font-family="{FONT}" font-size="10.5" '
+    label_x, value_x = PAD, 470.0
+    for i, (label, value) in enumerate(rows):
+        y = top + i * rh + 6
+        out.append(f'<text x="{label_x}" y="{y:.0f}" font-family="{FONT}" font-size="14.5" '
                    f'fill="{t["label"]}">{label}</text>')
+        out.append(f'<text x="{value_x}" y="{y:.0f}" text-anchor="end" font-family="{MONO}" '
+                   f'font-size="16" font-weight="700" fill="{t["num"]}">{value}</text>')
 
-    gy = top + rows * rh + 6
-    out.append(f'<text x="{PAD}" y="{gy:.0f}" font-family="{FONT}" font-size="10.5" '
-               f'fill="{t["label"]}">grade from the rule in render_stats.py '
-               f'(points {points})</text>')
-    out.append(f'<circle cx="{W-PAD-26}" cy="{gy-10:.0f}" r="25" fill="none" '
-               f'stroke="{t["grade"]}" stroke-width="2"/>')
-    out.append(f'<text x="{W-PAD-26}" y="{gy-3:.0f}" text-anchor="middle" font-family="{MONO}" '
-               f'font-size="26" font-weight="700" fill="{t["grade"]}">{letter}</text>')
+    # the grade, ringed on the right where the reference puts the rank
+    cy = top + (len(rows) * rh) / 2 - 4
+    cxx = W - PAD - 72
+    out.append(f'<circle cx="{cxx:.0f}" cy="{cy:.0f}" r="52" fill="none" stroke="{t["edge"]}" '
+               f'stroke-width="1"/>')
+    out.append(f'<circle cx="{cxx:.0f}" cy="{cy:.0f}" r="52" fill="none" stroke="{t["grade"]}" '
+               f'stroke-width="3" stroke-dasharray="{points/12*326.7:.0f} 327"/>')
+    out.append(f'<text x="{cxx:.0f}" y="{cy+14:.0f}" text-anchor="middle" font-family="{MONO}" '
+               f'font-size="44" font-weight="700" fill="{t["grade"]}">{letter}</text>')
+    out.append(f'<text x="{cxx:.0f}" y="{cy+76:.0f}" text-anchor="middle" font-family="{FONT}" '
+               f'font-size="10.5" fill="{t["label"]}">grade {points}/12</text>')
     out.append("</svg>")
     return "".join(out)
 
