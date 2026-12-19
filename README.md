@@ -16,84 +16,63 @@
 -->
 </p>
 
-<table>
-<tr>
-<td width="300" valign="top">
-
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-dark.svg" />
   <img src="https://raw.githubusercontent.com/ahmdelsayed/ahmdelsayed/main/output/facts-light.svg" width="300" alt="Contribution totals: computed from the live calendar every day" />
 </picture>
-
-</td>
-<td width="36"></td>
-<td width="544" valign="top">
+</p>
 
 <h3>Languages &amp; Tools</h3>
 
-<table>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=py" width="40" alt="Python" /><br><sub><b>PYTHON</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=js" width="40" alt="JavaScript" /><br><sub><b>JS</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=html" width="40" alt="HTML" /><br><sub><b>HTML</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=css" width="40" alt="CSS" /><br><sub><b>CSS</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=cpp" width="40" alt="C++" /><br><sub><b>C++</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=java" width="40" alt="Java" /><br><sub><b>JAVA</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=react" width="40" alt="React" /><br><sub><b>REACT</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=fastapi" width="40" alt="FastAPI" /><br><sub><b>FASTAPI</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=flask" width="40" alt="Flask" /><br><sub><b>FLASK</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=sklearn" width="40" alt="scikit-learn" /><br><sub><b>SCIKIT-LEARN</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=opencv" width="40" alt="OpenCV" /><br><sub><b>OPENCV</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=postgres" width="40" alt="Postgres" /><br><sub><b>POSTGRES</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=sqlite" width="40" alt="SQLite" /><br><sub><b>SQLITE</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=tailwind" width="40" alt="Tailwind" /><br><sub><b>TAILWIND</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=vite" width="40" alt="Vite" /><br><sub><b>VITE</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=docker" width="40" alt="Docker" /><br><sub><b>DOCKER</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=git" width="40" alt="Git" /><br><sub><b>GIT</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=github" width="40" alt="GitHub" /><br><sub><b>GITHUB</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=vscode" width="40" alt="VS Code" /><br><sub><b>VS CODE</b></sub></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=visualstudio" width="40" alt="Visual Studio" /><br><sub><b>VISUAL STUDIO</b></sub></td>
-  </tr>
-</table>
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=py" width="36" alt="Python" />
+  <img src="https://skillicons.dev/icons?i=js" width="36" alt="JavaScript" />
+  <img src="https://skillicons.dev/icons?i=html" width="36" alt="HTML" />
+  <img src="https://skillicons.dev/icons?i=css" width="36" alt="CSS" />
+  <img src="https://skillicons.dev/icons?i=cpp" width="36" alt="C++" />
+  <img src="https://skillicons.dev/icons?i=java" width="36" alt="Java" />
+  <img src="https://skillicons.dev/icons?i=react" width="36" alt="React" />
+  <img src="https://skillicons.dev/icons?i=fastapi" width="36" alt="FastAPI" />
+  <img src="https://skillicons.dev/icons?i=flask" width="36" alt="Flask" />
+  <img src="https://skillicons.dev/icons?i=sklearn" width="36" alt="scikit-learn" />
+  <img src="https://skillicons.dev/icons?i=opencv" width="36" alt="OpenCV" />
+  <img src="https://skillicons.dev/icons?i=postgres" width="36" alt="PostgreSQL" />
+  <img src="https://skillicons.dev/icons?i=sqlite" width="36" alt="SQLite" />
+  <img src="https://skillicons.dev/icons?i=tailwind" width="36" alt="Tailwind" />
+  <img src="https://skillicons.dev/icons?i=vite" width="36" alt="Vite" />
+  <img src="https://skillicons.dev/icons?i=docker" width="36" alt="Docker" />
+  <img src="https://skillicons.dev/icons?i=git" width="36" alt="Git" />
+  <img src="https://skillicons.dev/icons?i=github" width="36" alt="GitHub" />
+  <img src="https://skillicons.dev/icons?i=vscode" width="36" alt="VS Code" />
+  <img src="https://skillicons.dev/icons?i=visualstudio" width="36" alt="Visual Studio" />
+</p>
 
 <p><sub>Also: n8n automation &middot; Cisco Packet Tracer &middot; Java Swing &middot; OpenGL &middot; SQL Server &middot; Tkinter &middot; Streamlit &middot; NumPy &middot; pandas &middot; Matplotlib &middot; Jupyter</sub></p>
-
-<table>
-<tr>
-<td width="430" valign="top">
 
 <h3>Quick info</h3>
 
 ```yaml
 name:        Ahmed Elsayed
 located_in:  Egypt
-focus:       web apps, APIs and the automation between them
-languages:   [Python, JavaScript, Java, C++, SQL, HTML, CSS]
-frameworks:  [React, FastAPI, Flask, Tailwind, Vite]
-databases:   [PostgreSQL, SQLite, SQL Server]
-tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
-             [Tkinter, OpenGL, Cisco Packet Tracer]
+focus:       web apps, APIs and automation
+languages:   [Python, JavaScript, Java, C++,
+              SQL, HTML, CSS]
+frameworks:  [React, FastAPI, Flask, Tailwind,
+              Vite]
+databases:   [PostgreSQL, Neon Postgres,
+              SQLite, SQL Server]
+hosting:     [Railway, Vercel]
+tools:       [Docker, Git, GitHub, VS Code,
+              Visual Studio, n8n, Groq, Tkinter,
+              OpenGL, Cisco Packet Tracer]
 ```
-
-</td>
-<td width="30"></td>
-<td width="420" valign="top">
 
 <h3>Current focus</h3>
 
 - **OnboardX** - n8n workflows that read documents and answer questions with Groq, OCR.space and Face++
 - **This page** - Python scripts that redraw the art from the live contribution calendar every night
 - **Pixel Breakout** - an OpenGL take on brick breaker, written in C++
-
-</td>
-</tr>
-</table>
 
 <h3>By language</h3>
 
@@ -107,10 +86,6 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
     <img width="250" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ahmdelsayed&theme=default&bg_color=FFFFFF&title_color=2F6FD0&text_color=1F2328&border_color=D8DEE6" alt="Top languages by commit" />
   </picture>
 </p>
-
-</td>
-</tr>
-</table>
 
 ### Activity
 
@@ -131,7 +106,7 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
   <img src="https://img.shields.io/github/followers/ahmdelsayed?style=for-the-badge&label=FOLLOWERS&color=2F6FD0&labelColor=0B0F14&logo=github&logoColor=E6EDF3" alt="Followers" />
 </p>
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:2F6FD0,55:123E7A,100:0B0F14&height=130&section=footer&fontSize=18&fontColor=E6EDF3&text=thanks%20for%20stopping%20by" />
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:2F6FD0,55:123E7A,100:0B0F14&height=130&section=footer" />
 
 <!--
   ============================ HOW TO CHANGE THIS ============================
@@ -145,9 +120,10 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
 
   One line per element:
 
-   1. The layout      the whole top half is one HTML table with two cells: a
-                      narrow left column (width 300) and a wide right one
-                      (width 544). Change those two numbers to move the split.
+   1. The layout      one column, top to bottom, no layout tables anywhere.
+                      GitHub turns any table into a box that can scroll
+                      sideways, so the page uses none: each panel is a heading
+                      and a block that wraps to the page width by itself.
    2. The name        output/name-dark.svg and name-light.svg, drawn by
                       scripts/render_name.py: the two words, the size, the
                       letter-spacing and the rules above and below.
@@ -160,16 +136,16 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
                       pasted into the URL as a small base64 SVG. To add a
                       platform, copy one line, change the name and the logo, and
                       point the href at it.
-   5. The badges      this is the only part of the page that does not update
-                      itself. Each badge is one <td> with three parts:
-                      icons?i=NAME, the label inside <sub><b>...</b></sub>, and
-                      the alt text. To add one, copy a <td> and change those
-                      three. Icon names that work: py js ts cs cpp c java kotlin
-                      swift dart go rust php ruby r matlab lua scala react html
-                      css sass bootstrap tailwind jquery nodejs express django
-                      flask fastapi spring dotnet postgres mysql sqlite mongodb
-                      redis opencv sklearn tensorflow pytorch docker kubernetes
-                      nginx git github gitlab bash powershell linux vscode
+   5. The icons       each icon is one <img src="...icons?i=NAME" width="36">
+                      line in the Languages & Tools paragraph. They are inline,
+                      so they wrap on their own and never widen the page. To add
+                      one, copy a line and change NAME and the alt text. Icon
+                      names that work: py js ts cs cpp c java kotlin swift dart
+                      go rust php ruby r matlab lua scala react html css sass
+                      bootstrap tailwind jquery nodejs express django flask
+                      fastapi spring dotnet postgres mysql sqlite mongodb redis
+                      opencv sklearn tensorflow pytorch docker kubernetes nginx
+                      git github gitlab bash powershell linux vscode
                       visualstudio idea pycharm clion webstorm androidstudio
                       postman figma blender unity aws gcp azure firebase vercel
                       netlify heroku
@@ -194,7 +170,8 @@ tools:       [Docker, Git, GitHub, VS Code, Visual Studio, n8n]
   10. The banner     the capsule-render image at the top: text= is the name,
                       desc= the line under it, color= the three gradient stops,
                       fontColor= the text. The footer at the bottom is the same
-                      service with section=footer.
+                      service with section=footer and no text= at all, so it is
+                      only the wave and the gradient.
   11. Quick info     the yaml block and the Current focus list are plain text in
                       the README, not images. Edit the lines in place and keep
                       them to things the repos can prove.
