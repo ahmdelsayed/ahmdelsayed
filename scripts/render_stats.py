@@ -108,9 +108,9 @@ def build(theme_name):
         ("commit", "Total Commits", f"{total:,}"),
         ("pull", "Total Pull Requests", f"{prs:,}"),
         ("issue", "Total Issues Opened", f"{issues:,}"),
-        ("repo", "Contributed To", f"{contributed:,} repos"),
-        ("flame", "Current Streak", f"{current:,} days"),
-        ("grid", "Longest Streak", f"{longest:,} days"),
+        ("repo", "Contributed To", f"{contributed:,} repo" + ("s" if contributed != 1 else "")),
+        ("flame", "Current Streak", f"{current:,} day" + ("s" if current != 1 else "")),
+        ("grid", "Longest Streak", f"{longest:,} day" + ("s" if longest != 1 else "")),
     ]
     top = 96.0
     rh = 30.0
@@ -140,10 +140,10 @@ def build(theme_name):
            f'<line x1="{PAD}" y1="{top-22:.0f}" x2="{W-PAD}" y2="{top-22:.0f}" '
            f'stroke="{t["edge"]}" stroke-width="1"/>']
 
-    label_x, value_x = PAD + 24, 470.0
+    label_x, value_x = PAD + 28, 470.0
     for i, (icon, label, value) in enumerate(rows):
         y = top + i * rh + 6
-        out.append(f'<g transform="translate({PAD},{y - 12:.0f})">{ICONS[icon](t["head"])}</g>')
+        out.append(f'<g transform="translate({PAD},{y - 13:.0f}) scale(1.15)">{ICONS[icon](t["head"])}</g>')
         out.append(f'<text x="{label_x}" y="{y:.0f}" font-family="{FONT}" font-size="14.5" '
                    f'fill="{t["label"]}">{label}</text>')
         out.append(f'<text x="{value_x}" y="{y:.0f}" text-anchor="end" font-family="{MONO}" '
