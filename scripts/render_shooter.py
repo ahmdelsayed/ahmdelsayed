@@ -250,6 +250,7 @@ def build(theme_name, at=None):
     # it is flying, and the launch point is the nose at the instant it fires.
     STEPS = 24
     bolt_kf = []
+    score_kf = []
     TAIL = 48.0         # how far the trail hangs behind the head
 
     def path_keys(t0, sx0, sy0, tx, ty):
@@ -283,36 +284,27 @@ def build(theme_name, at=None):
                 els.append(f'<g transform="translate({px:.1f},{py:.1f}) '
                            f'rotate({ang:.2f})">{body}</g>')
             continue
-        # the bolt is drawn by moving its own coordinates, not by a transform:
-        # a transform animation is not dependable inside the <img> GitHub shows,
-        # while attribute animation is what already drives the ring and the grid
-        L = math.hypot(tx - sx0, ty - sy0) or 1.0
-        ux, uy = (tx - sx0) / L, (ty - sy0) / L
-
-        def axis(a0, a1):
-            return [(0, f"{a0:.1f}"), (t0, f"{a0:.1f}"),
-                    (t0 + FLIGHT, f"{a1:.1f}"), (t0 + FLIGHT + 0.04, f"{a1:.1f}")]
-
-        hx, hy = axis(sx0, tx), axis(sy0, ty)
-        qx = [(tt, f"{float(v) - TAIL * ux:.1f}") for tt, v in hx]
-        qy = [(tt, f"{min(float(v) - TAIL * uy, sy0):.1f}") for tt, v in hy]
-        on_off = [(0, 0), (t0, 0), (t0 + 0.01, 1), (t0 + FLIGHT, 1),
-                  (t0 + FLIGHT + 0.02, 0), (cycle, 0)]
-        for width, op, col in ((16.0, 0.22, t["halo"]), (9.0, 0.72, t["halo"]),
-                               (4.6, 1.0, t["bolt"])):
-            els.append(
-                f'<line x1="{sx0:.1f}" y1="{sy0 + TAIL:.1f}" '
-                f'x2="{sx0:.1f}" y2="{sy0:.1f}" stroke="{col}" '
-                f'stroke-width="{width}" stroke-linecap="round" opacity="0">'
-                f'{animate("x1", qx, cycle)}{animate("y1", qy, cycle)}'
-                f'{animate("x2", hx, cycle)}{animate("y2", hy, cycle)}'
-                f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,op),(t0+FLIGHT,op),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</line>')
-        els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="8" fill="{t["halo"]}" opacity="0">'
-                   f'{animate("cx", hx, cycle)}{animate("cy", hy, cycle)}'
-                   f'{animate("opacity", [(0,0),(t0,0),(t0+0.01,0.8),(t0+FLIGHT,0.8),(t0+FLIGHT+0.02,0),(cycle,0)], cycle)}</circle>')
-        els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="4.6" fill="{t["bolt"]}" opacity="0">'
-                   f'{animate("cx", hx, cycle)}{animate("cy", hy, cycle)}'
-                   f'{animate("opacity", on_off, cycle)}</circle>')
+        # the bolt is one group moved by a CSS transform, the same mechanism
+        # that already moves the ship inside the <img> GitHub shows. Two
+        # animations, one property each: the outer group carries it from the
+        # nose to the brick, the inner one shows it only while it is flying.
+        # Its resting transform parks it off the canvas, so if a renderer drops
+        # the animation the bolt is simply absent instead of piling up.
+        a = max(t0 / cycle, 0.0) * 100
+        b = min((t0 + FLIGHT) / cycle, 1.0) * 100
+        c_end = min((t0 + FLIGHT + 0.02) / cycle, 1.0) * 100
+        bolt_kf.append(
+            f'@keyframes bm{k}{{0%{{transform:translate({sx0:.1f}px,-420px)}}'
+            f'{a:.3f}%{{transform:translate({sx0:.1f}px,{sy0:.1f}px)}}'
+            f'{b:.3f}%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}'
+            f'100%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}}}'
+            f'@keyframes bf{k}{{0%{{opacity:0}}{a:.3f}%{{opacity:1}}'
+            f'{b:.3f}%{{opacity:1}}{c_end:.3f}%{{opacity:0}}100%{{opacity:0}}}}')
+        els.append(
+            f'<g transform="translate({sx0:.1f},-420)" '
+            f'style="animation:bm{k} {cycle:.2f}s linear infinite">'
+            f'<g opacity="0" style="animation:bf{k} {cycle:.2f}s linear infinite">'
+            f'{body}</g></g>')
         els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2" fill="{t["bolt"]}" opacity="0">'
                    f'{animate("r", [(0,2),(t0,2),(t0+0.02,7.5),(t0+0.13,11),(cycle,11)], cycle)}'
                    f'{animate("opacity", [(0,0),(t0,0),(t0+0.02,0.9),(t0+0.13,0),(cycle,0)], cycle)}</circle>')
@@ -370,18 +362,21 @@ def build(theme_name, at=None):
         start = 0.0 if k == 0 else t0 + FLIGHT
         last = k == len(shots) - 1
         end = cycle if last else shots[k + 1][0] + FLIGHT
+        sa = max(start / cycle, 0.0) * 100
+        ea = min(end / cycle, 1.0) * 100
         if k == 0:
-            pairs = [(0, 1), (end - 0.01, 1), (end, 0), (cycle, 0)]
+            frames = f'0%{{opacity:1}}{max(ea - 0.03, 0.0):.3f}%{{opacity:1}}{ea:.3f}%{{opacity:0}}100%{{opacity:0}}'
         elif last:
-            pairs = [(0, 0), (start - 0.01, 0), (start, 1), (cycle, 1)]
+            frames = f'0%{{opacity:0}}{max(sa - 0.03, 0.0):.3f}%{{opacity:0}}{sa:.3f}%{{opacity:1}}100%{{opacity:1}}'
         else:
-            pairs = [(0, 0), (start - 0.01, 0), (start, 1),
-                     (end - 0.01, 1), (end, 0), (cycle, 0)]
+            frames = (f'0%{{opacity:0}}{max(sa - 0.03, 0.0):.3f}%{{opacity:0}}{sa:.3f}%{{opacity:1}}'
+                      f'{max(ea - 0.03, sa):.3f}%{{opacity:1}}{ea:.3f}%{{opacity:0}}100%{{opacity:0}}')
+        score_kf.append(f'@keyframes sc{k}{{{frames}}}')
         els.append(
             f'<text x="92" y="{h-12:.0f}" fill="{t["hud"]}" opacity="0" '
             f'font-family="{hud_font}" font-size="16" font-weight="700" '
-            f'letter-spacing="1.6">'
-            f'{animate("opacity", pairs, cycle)}'
+            f'letter-spacing="1.6" '
+            f'style="animation:sc{k} {cycle:.2f}s linear infinite">'
             f'{k+1:05d}</text>')
     caret_x = 92 + 5 * 11 + 4
     blink = ('' if at is not None else
@@ -424,7 +419,7 @@ def build(theme_name, at=None):
             rec.append((t0 + 0.11, "translateY(0)"))
         rec = sorted(rec)
         rk = "".join(f'{min(t/cycle,1)*100:.3f}%{{transform:{v}}}' for t, v in rec)
-        head += (f'<style>{"".join(bolt_kf)}@keyframes patrol{{{pk}}}'
+        head += (f'<style>{"".join(bolt_kf)}{"".join(score_kf)}@keyframes patrol{{{pk}}}'
                  f'@keyframes bank{{{bk}}}'
                  f'@keyframes recoil{{{rk}}}'
                  f'@keyframes prog{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}'
