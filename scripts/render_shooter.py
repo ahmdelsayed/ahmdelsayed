@@ -151,7 +151,7 @@ def build(theme_name, at=None):
                 cy=lambda r: gy + r * pitch + cell / 2)
     shots, hit, cycle = schedule(lit, geom)
     cx, cy = geom["cx"], geom["cy"]
-    x0, x1 = gx + 20, gx + grid_w - 20
+    x0, x1 = gx + 42, gx + grid_w - 42   # keep the whole hull inside the card
 
     def ship_x(time):
         return min(max(interp([(0, cx(shots[0][1]))] +
