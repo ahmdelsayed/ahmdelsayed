@@ -1,13 +1,13 @@
 {
  "username": "ahmdelsayed",
- "public_repos": 13,
- "fetched_at": "2026-12-28T11:26:22+00:00",
+ "public_repos": 12,
+ "fetched_at": "2026-12-29T10:55:54+00:00",
  "range": {
   "from": "2025-12-28",
-  "to": "2026-12-28"
+  "to": "2026-12-29"
  },
- "total": 474,
- "active_days": 48,
+ "total": 472,
+ "active_days": 47,
  "current_streak": 0,
  "longest_streak": 8,
  "busiest": {
@@ -27,7 +27,7 @@
   "2026-09": 26,
   "2026-10": 16,
   "2026-11": 149,
-  "2026-12": 194
+  "2026-12": 192
  },
  "extras": {
   "stars": 2,
@@ -1833,8 +1833,8 @@
   },
   {
    "date": "2026-12-22",
-   "count": 2,
-   "level": 1
+   "count": 0,
+   "level": 0
   },
   {
    "date": "2026-12-23",
@@ -1863,6 +1863,11 @@
   },
   {
    "date": "2026-12-28",
+   "count": 0,
+   "level": 0
+  },
+  {
+   "date": "2026-12-29",
    "count": 0,
    "level": 0
   }
